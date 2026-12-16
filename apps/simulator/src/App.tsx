@@ -98,22 +98,20 @@ export function App() {
           />
         </section>
 
-        <div>
-          <section className="panel sticky" aria-label="Suggested selling profile">
+        <div className="results-pane">
+          <section className="panel" aria-label="Suggested selling profile">
             <h2>Suggested selling profile</h2>
             <RadarChart motions={config.motions} series={[{ id: "buyer", label: "Buyer", color: SERIES_COLORS[0], values: result.scores }]} />
             <ul className="motion-list">
               {ranking.map((id) => (
-                <li key={id}>
+                <li key={id} title={motionById.get(id)!.purpose}>
                   <span>{motionById.get(id)!.label}</span>
                   <strong>{Math.round(result.scores[id])}</strong>
-                  <span className="purpose">{motionById.get(id)!.purpose}</span>
                 </li>
               ))}
             </ul>
             <p className="muted" style={{ fontSize: "0.82rem", marginBottom: 0 }}>
-              Scores are independent intensities from 0 to 100; they are not shares of a whole. A buyer may need a lot
-              of several motions at once.
+              Scores are independent intensities from 0 to 100, not shares of a whole. Hover a motion to see its purpose.
             </p>
           </section>
 
@@ -141,6 +139,19 @@ export function App() {
               </p>
               <p>
                 Model: <strong>{customName ?? config.meta.name}</strong> v{config.meta.version}
+              </p>
+              <p style={{ marginBottom: 4 }}>
+                <strong>Selling motions</strong>
+              </p>
+              <ul>
+                {config.motions.map((m) => (
+                  <li key={m.id}>
+                    <strong>{m.label}.</strong> {m.purpose}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ marginBottom: 4 }}>
+                <strong>Distinctions the model tries to respect</strong>
               </p>
               <ul>
                 <li>
