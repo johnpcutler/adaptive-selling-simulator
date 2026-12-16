@@ -1,0 +1,34 @@
+{
+  "motions": [
+    {
+      "id": "education",
+      "label": "Education",
+      "purpose": "Expand the buyer's understanding of what's possible.",
+      "baseline": 40
+    },
+    {
+      "id": "discovery",
+      "label": "Discovery & diagnosis",
+      "purpose": "Jointly understand the objective, context, and obstacles.",
+      "baseline": 40
+    },
+    {
+      "id": "reframing",
+      "label": "Reframing",
+      "purpose": "Challenge or expand the buyer's existing understanding.",
+      "baseline": 25
+    },
+    {
+      "id": "validation",
+      "label": "Solution validation",
+      "purpose": "Establish whether a solution will work in the buyer's particular context.",
+      "baseline": 40
+    },
+    {
+      "id": "differentiation",
+      "label": "Differentiation",
+      "purpose": "Establish why a solution is preferable to alternatives, including solving the problem internally.",
+      "baseline": 35
+    }
+  ]
+}

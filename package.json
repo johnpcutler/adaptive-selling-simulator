@@ -1,0 +1,30 @@
+{
+  "name": "adaptive-selling-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An open-source simulator that makes the assumptions behind different selling approaches explicit, explorable and forkable.",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @adaptive-selling/simulator",
+    "workbench": "npm run dev -w @adaptive-selling/workbench",
+    "build": "npm run build -w @adaptive-selling/simulator",
+    "build:workbench": "npm run build -w @adaptive-selling/workbench",
+    "preview": "npm run preview -w @adaptive-selling/simulator",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "config:split": "node scripts/split-config.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.6.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}

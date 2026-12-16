@@ -1,0 +1,102 @@
+{
+  "influences": [
+    {
+      "dimension": "objective_clarity",
+      "motion": "discovery",
+      "weight": -25,
+      "note": "A clear objective reduces foundational discovery."
+    },
+    {
+      "dimension": "objective_clarity",
+      "motion": "education",
+      "weight": -10
+    },
+    {
+      "dimension": "relevant_experience",
+      "motion": "education",
+      "weight": -25,
+      "note": "Experience reduces foundational education."
+    },
+    {
+      "dimension": "relevant_experience",
+      "motion": "discovery",
+      "weight": -10
+    },
+    {
+      "dimension": "relevant_experience",
+      "motion": "differentiation",
+      "weight": 10
+    },
+    {
+      "dimension": "problem_clarity",
+      "motion": "discovery",
+      "weight": -20,
+      "note": "A clearly described problem reduces basic problem elicitation."
+    },
+    {
+      "dimension": "problem_clarity",
+      "motion": "education",
+      "weight": -10
+    },
+    {
+      "dimension": "diagnostic_accuracy",
+      "motion": "reframing",
+      "weight": -35,
+      "note": "An accurate diagnosis reduces the need for reframing."
+    },
+    {
+      "dimension": "diagnostic_accuracy",
+      "motion": "discovery",
+      "weight": -10
+    },
+    {
+      "dimension": "solution_awareness",
+      "motion": "education",
+      "weight": -25,
+      "note": "Awareness reduces solution-space education."
+    },
+    {
+      "dimension": "solution_awareness",
+      "motion": "differentiation",
+      "weight": 10
+    },
+    {
+      "dimension": "solution_evaluation",
+      "motion": "validation",
+      "weight": 20,
+      "note": "Capable evaluators expect deeper validation."
+    },
+    {
+      "dimension": "solution_evaluation",
+      "motion": "differentiation",
+      "weight": 20
+    },
+    {
+      "dimension": "solution_evaluation",
+      "motion": "education",
+      "weight": -10
+    },
+    {
+      "dimension": "execution_capability",
+      "motion": "differentiation",
+      "weight": 25,
+      "note": "Capable builders make build-versus-buy the central question."
+    },
+    {
+      "dimension": "execution_capability",
+      "motion": "education",
+      "weight": -10
+    },
+    {
+      "dimension": "implementation_experience",
+      "motion": "education",
+      "weight": -15,
+      "note": "Implementation experience reduces basic implementation education."
+    },
+    {
+      "dimension": "implementation_experience",
+      "motion": "validation",
+      "weight": 10
+    }
+  ]
+}

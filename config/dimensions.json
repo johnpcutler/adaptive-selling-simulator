@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "name": "Adaptive Selling — default model",
+    "version": "0.1.0",
+    "description": "Provisional hypotheses about how buyer characteristics shape the appropriate selling motion. Not empirically validated."
+  },
+  "categories": [
+    {
+      "id": "objective",
+      "label": "Objective",
+      "description": "What the buyer is trying to achieve."
+    },
+    {
+      "id": "problem",
+      "label": "Problem",
+      "description": "What the buyer understands about what's in the way."
+    },
+    {
+      "id": "solution",
+      "label": "Solution",
+      "description": "What the buyer knows about the ways forward."
+    },
+    {
+      "id": "execution",
+      "label": "Execution",
+      "description": "The buyer's ability to actually make it happen."
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "objective_clarity",
+      "label": "Objective clarity",
+      "category": "objective",
+      "description": "How well the buyer can articulate the outcome they want. Clarity is not the same as the objective being the right one.",
+      "low": "Vague aspiration",
+      "high": "Clearly articulated desired outcome"
+    },
+    {
+      "id": "relevant_experience",
+      "label": "Relevant experience",
+      "category": "objective",
+      "description": "Firsthand experience pursuing this objective. Experience gained in a different context may not translate.",
+      "low": "Little experience pursuing this objective",
+      "high": "Extensive firsthand experience pursuing this objective in comparable contexts"
+    },
+    {
+      "id": "problem_clarity",
+      "label": "Problem clarity",
+      "category": "problem",
+      "description": "How clearly the buyer can describe the obstacles in their way. A clear story is not necessarily an accurate one.",
+      "low": "Unable to articulate obstacles",
+      "high": "Clearly articulated understanding of obstacles"
+    },
+    {
+      "id": "diagnostic_accuracy",
+      "label": "Diagnostic accuracy",
+      "category": "problem",
+      "description": "How correct the buyer's diagnosis actually is. Confidence is not necessarily correlated with competence.",
+      "low": "Misguided or inaccurate diagnosis",
+      "high": "Accurate understanding of what's standing in the way"
+    },
+    {
+      "id": "solution_awareness",
+      "label": "Solution awareness",
+      "category": "solution",
+      "description": "How much the buyer knows about the available approaches. Awareness is not the same as capability.",
+      "low": "Unaware of available approaches",
+      "high": "Extensive knowledge of the solution space"
+    },
+    {
+      "id": "solution_evaluation",
+      "label": "Solution evaluation capability",
+      "category": "solution",
+      "description": "Whether the buyer can meaningfully judge which approach fits and what the trade-offs are.",
+      "low": "Unable to meaningfully assess alternatives",
+      "high": "Highly capable of evaluating suitability and trade-offs"
+    },
+    {
+      "id": "execution_capability",
+      "label": "Independent execution capability",
+      "category": "execution",
+      "description": "Whether the buyer could solve the problem without outside help — the 'build it ourselves' option.",
+      "low": "Highly dependent on external help",
+      "high": "Capable of solving the problem independently"
+    },
+    {
+      "id": "implementation_experience",
+      "label": "Implementation experience",
+      "category": "execution",
+      "description": "Firsthand experience implementing solutions, as distinct from experience pursuing the objective.",
+      "low": "Little firsthand implementation experience",
+      "high": "Extensive experience implementing solutions in comparable contexts"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "scenarios": [
+    {
+      "id": "aspirational",
+      "name": "Aspirational buyer",
+      "description": "Wants to become data-informed but has little idea what that involves yet.",
+      "values": {
+        "objective_clarity": 25,
+        "relevant_experience": 15,
+        "problem_clarity": 20,
+        "diagnostic_accuracy": 30,
+        "solution_awareness": 15,
+        "solution_evaluation": 15,
+        "execution_capability": 15,
+        "implementation_experience": 10
+      },
+      "expectedEmphasis": ["education", "discovery"]
+    },
+    {
+      "id": "experienced_practitioner",
+      "name": "Experienced practitioner",
+      "description": "Has done this before, knows the landscape, and will evaluate you carefully.",
+      "values": {
+        "objective_clarity": 85,
+        "relevant_experience": 85,
+        "problem_clarity": 85,
+        "diagnostic_accuracy": 80,
+        "solution_awareness": 80,
+        "solution_evaluation": 80,
+        "execution_capability": 60,
+        "implementation_experience": 75
+      },
+      "expectedEmphasis": ["validation", "differentiation"]
+    },
+    {
+      "id": "confident_misguided",
+      "name": "Confident but misguided buyer",
+      "description": "Tells a crisp story about the problem, but it's the wrong story.",
+      "values": {
+        "objective_clarity": 75,
+        "relevant_experience": 70,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 20,
+        "solution_awareness": 50,
+        "solution_evaluation": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50
+      },
+      "expectedEmphasis": ["reframing", "discovery"]
+    },
+    {
+      "id": "clear_objective_unclear_problem",
+      "name": "Clear objective, unclear problem",
+      "description": "Knows exactly the result they want, but not why they aren't getting it.",
+      "values": {
+        "objective_clarity": 85,
+        "relevant_experience": 40,
+        "problem_clarity": 20,
+        "diagnostic_accuracy": 40,
+        "solution_awareness": 35,
+        "solution_evaluation": 35,
+        "execution_capability": 30,
+        "implementation_experience": 30
+      },
+      "expectedEmphasis": ["discovery"]
+    },
+    {
+      "id": "experienced_unfamiliar_context",
+      "name": "Experienced buyer in an unfamiliar context",
+      "description": "A seasoned operator whose experience came from a very different kind of organization.",
+      "values": {
+        "objective_clarity": 70,
+        "relevant_experience": 80,
+        "problem_clarity": 50,
+        "diagnostic_accuracy": 45,
+        "solution_awareness": 55,
+        "solution_evaluation": 55,
+        "execution_capability": 45,
+        "implementation_experience": 25
+      },
+      "expectedEmphasis": ["discovery", "validation"]
+    },
+    {
+      "id": "can_build_internally",
+      "name": "Buyer capable of building internally",
+      "description": "A strong engineering team that could build this; you are competing with their roadmap.",
+      "values": {
+        "objective_clarity": 70,
+        "relevant_experience": 75,
+        "problem_clarity": 70,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 70,
+        "solution_evaluation": 65,
+        "execution_capability": 90,
+        "implementation_experience": 85
+      },
+      "expectedEmphasis": ["differentiation"]
+    },
+    {
+      "id": "aware_cannot_evaluate",
+      "name": "Aware of solutions but unable to evaluate them",
+      "description": "Has seen all the vendor decks and can't tell them apart.",
+      "values": {
+        "objective_clarity": 60,
+        "relevant_experience": 50,
+        "problem_clarity": 55,
+        "diagnostic_accuracy": 50,
+        "solution_awareness": 85,
+        "solution_evaluation": 15,
+        "execution_capability": 35,
+        "implementation_experience": 40
+      },
+      "expectedEmphasis": ["validation", "education"]
+    }
+  ]
+}

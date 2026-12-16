@@ -1,0 +1,96 @@
+# How the model works
+
+The model is a set of **provisional hypotheses** about how a buyer's characteristics shape the appropriate selling
+motion. It is not empirically validated and it is not a prescriptive methodology. The goal is to make the assumptions
+behind different selling approaches explicit, explorable and debatable.
+
+Everything below is defined in JSON under [`/config`](../config) and evaluated by
+[`packages/model-engine`](../packages/model-engine). Nothing about the theory is hard-coded in the interfaces.
+
+## Buyer dimensions (0–100)
+
+| Category | Dimension | Low | High |
+|---|---|---|---|
+| Objective | Objective clarity | Vague aspiration | Clearly articulated desired outcome |
+| Objective | Relevant experience | Little experience pursuing this objective | Extensive firsthand experience in comparable contexts |
+| Problem | Problem clarity | Unable to articulate obstacles | Clearly articulated understanding of obstacles |
+| Problem | Diagnostic accuracy | Misguided or inaccurate diagnosis | Accurate understanding of what's in the way |
+| Solution | Solution awareness | Unaware of available approaches | Extensive knowledge of the solution space |
+| Solution | Solution evaluation capability | Unable to assess alternatives | Highly capable of evaluating suitability and trade-offs |
+| Execution | Independent execution capability | Highly dependent on external help | Can solve the problem independently |
+| Execution | Implementation experience | Little firsthand experience | Extensive experience in comparable contexts |
+
+Distinctions the model tries to respect:
+
+- **Clarity is not accuracy.** A buyer can describe the problem crisply and be wrong.
+- **Awareness is not capability.** Knowing the options is not the same as being able to judge them.
+- **Pursuing an objective is not implementing a solution.**
+- **Experience may not transfer** to the current context.
+- **Confidence is not competence.** Confidence is a candidate for a future dimension.
+
+## Selling motions
+
+Each motion gets an independent intensity from 0 to 100. They are not shares of a whole and need not sum to 100.
+
+| Motion | Purpose |
+|---|---|
+| Education | Expand the buyer's understanding of what's possible. |
+| Discovery & diagnosis | Jointly understand the objective, context, and obstacles. |
+| Reframing | Challenge or expand the buyer's existing understanding. |
+| Solution validation | Establish whether a solution will work in the buyer's particular context. |
+| Differentiation | Establish why a solution is preferable to alternatives, including solving it internally. |
+
+## Scoring
+
+```
+motion score = baseline + Σ direct influences + Σ interaction effects      (bounded to 0–100)
+```
+
+**Baseline.** The score for a neutral buyer (every dimension at 50).
+
+**Direct influences** (`influences.json`). Each influence has a `weight` and an optional `curve`. The dimension value is
+turned into a signal by the curve and multiplied by the weight:
+
+| Curve | Signal | Use |
+|---|---|---|
+| `linear` (default) | `(value − 50) / 50`, from −1 to +1 | A steady push in either direction. At 50, no effect. |
+| `power` | Linear signal raised to `exponent`, keeping its sign | Effects that accelerate toward the extremes. |
+| `threshold` | 0 until `at`, then ramps to 1 (`direction`: above/below) | Effects that only matter past a point. |
+
+So `weight: -25` for *Objective clarity → Discovery* means: at clarity 100 discovery drops 25 points, at clarity 0 it
+rises 25.
+
+New curve types can be registered in code with `registerCurve` and then used from configuration.
+
+**Interaction effects** (`interactions.json`). A weighted average cannot say "high problem clarity *combined with* low
+diagnostic accuracy needs reframing". An interaction has a list of conditions (`gte` / `lte` on a dimension) and a list of
+effects. Conditions are *fuzzy*: each is fully satisfied at its threshold and fades linearly to 0 over `ramp` points
+(default 15). The interaction's activation is the minimum across its conditions, and each effect adds
+`points × activation`. This avoids cliffs where a one-point slider move changes the answer.
+
+**Explainability.** Every score is returned with its breakdown: baseline, each direct contribution, each interaction
+contribution and any clamping. The simulator shows this under *Why these scores?*.
+
+## Interpretation rules
+
+`interpretations.json` holds rules that turn a profile into observations of four kinds: **emphasize**, **avoid**,
+**assumption** and **watchout**. A rule has conditions (on dimensions *or* on the computed motion scores), a message, a
+priority and an optional minimum activation (default 0.5). At most `maxPerKind` observations of each kind are shown,
+ordered by `priority × activation`. There is no LLM involved: the same profile always yields the same text.
+
+## Scenarios
+
+[`/scenarios/scenarios.json`](../scenarios/scenarios.json) holds named buyer profiles. They serve as examples in the UI
+and as fixtures: each lists the motions that should rank in the top three, and `npm test` fails if a change to the model
+breaks that.
+
+**Model correctness and model plausibility are separate questions.** The automated tests show that the engine does what
+the configuration says. The scenarios, and feedback from practitioners, are how you judge whether the configuration itself
+makes sense. Passing scenarios is necessary, not sufficient.
+
+## Known limitations
+
+- Weights, thresholds and rules are informed guesses.
+- A single buyer; no stakeholders, organizations or time.
+- No dimension for confidence yet, and experience is not split into general vs. context-specific.
+- Scores saturate at 0 and 100, so very strong buyers lose some resolution at the extremes.

@@ -1,0 +1,189 @@
+{
+  "interactions": [
+    {
+      "id": "clear_problem_wrong_diagnosis",
+      "label": "Clear problem story, inaccurate diagnosis",
+      "description": "The buyer is confident about a diagnosis that is likely wrong, so the real work is reframing.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "reframing",
+          "points": 40
+        },
+        {
+          "motion": "discovery",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "clear_objective_unclear_problem",
+      "label": "Clear objective, unclear problem",
+      "description": "The buyer knows where they want to go but not what's in the way.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "discovery",
+          "points": 30
+        }
+      ]
+    },
+    {
+      "id": "aware_but_cannot_evaluate",
+      "label": "Aware of solutions, unable to evaluate them",
+      "description": "The buyer knows the options exist but can't tell which fits, so they need guidance validating.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "validation",
+          "points": 30
+        },
+        {
+          "motion": "education",
+          "points": 12
+        }
+      ]
+    },
+    {
+      "id": "can_build_and_has_built",
+      "label": "Can build it themselves, and has before",
+      "description": "The main competitor is the buyer's own team.",
+      "when": [
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "gte",
+          "value": 65
+        }
+      ],
+      "effects": [
+        {
+          "motion": "differentiation",
+          "points": 25
+        }
+      ]
+    },
+    {
+      "id": "experienced_but_misdiagnosed",
+      "label": "Experienced, but possibly diagnosing wrongly",
+      "description": "Experience can harden into a mental model that needs testing, not dismissing.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "reframing",
+          "points": 15
+        },
+        {
+          "motion": "discovery",
+          "points": 20
+        },
+        {
+          "motion": "education",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "experience_may_not_transfer",
+      "label": "Experienced, but not in this context",
+      "description": "Experience pursuing the objective hasn't been matched by implementation experience here.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "validation",
+          "points": 25
+        },
+        {
+          "motion": "discovery",
+          "points": 25
+        }
+      ]
+    },
+    {
+      "id": "starting_from_scratch",
+      "label": "Neither objective nor problem is clear",
+      "description": "The buyer is early; they need help seeing what's possible and shaping the question.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "education",
+          "points": 15
+        },
+        {
+          "motion": "discovery",
+          "points": 10
+        }
+      ]
+    }
+  ]
+}

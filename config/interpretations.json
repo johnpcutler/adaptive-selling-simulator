@@ -1,0 +1,443 @@
+{
+  "maxPerKind": 2,
+  "rules": [
+    {
+      "id": "emph_misguided_experience",
+      "kind": "emphasize",
+      "priority": 3,
+      "message": "This buyer has considerable relevant experience but may have misdiagnosed what's standing in their way. Focus on testing the diagnosis without dismissing their experience.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "emph_reframing",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Reframing is a major part of this sale. The buyer's current story about the problem is likely to lead them to the wrong solution.",
+      "when": [
+        {
+          "motion": "reframing",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "emph_discovery_clear_objective",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "The destination is clear but the obstacles are not. Spend your time helping the buyer work out what is actually standing in the way.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "emph_education_early",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "This buyer is early in their thinking. Help them see what's possible and shape the question before you present anything specific.",
+      "when": [
+        {
+          "motion": "education",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "emph_guided_validation",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "They know the options exist but cannot judge them. Offer a structured way to evaluate fit and trade-offs, in their context.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "emph_build_vs_buy",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "You are competing with what this buyer could build themselves. Make the build-versus-buy comparison explicit and honest: cost of ownership, speed, and what their team would rather not own.",
+      "when": [
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "motion": "differentiation",
+          "op": "gte",
+          "value": 55
+        }
+      ]
+    },
+    {
+      "id": "emph_expert_validation",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "This buyer can evaluate you rigorously. Expect detailed questions; prepare evidence that stands up in their context.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "motion": "validation",
+          "op": "gte",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "emph_context_discovery",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Their experience comes from a different context. Find out which parts of what they know carry over and which do not.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "avoid_generic_education",
+      "kind": "avoid",
+      "priority": 3,
+      "message": "Generic education is unlikely to be useful. Skip the standard overview and start from their situation.",
+      "when": [
+        {
+          "motion": "education",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "avoid_dismissing_experience",
+      "kind": "avoid",
+      "priority": 2.5,
+      "message": "Do not dismiss their experience while challenging their diagnosis. Treat the diagnosis as a hypothesis to test together.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "avoid_feature_dumping",
+      "kind": "avoid",
+      "priority": 2,
+      "message": "Avoid walking through features. Without a basis for evaluating them they will not land, and the buyer may default to price or familiarity.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "id": "avoid_discovery_interrogation",
+      "kind": "avoid",
+      "priority": 2,
+      "message": "Avoid running basic discovery. Re-asking what they've already articulated clearly signals that you haven't listened.",
+      "when": [
+        {
+          "motion": "discovery",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "avoid_selling_to_unready",
+      "kind": "avoid",
+      "priority": 2,
+      "message": "Avoid pushing a solution pitch. With a vague objective and problem, a pitch answers a question the buyer hasn't asked yet.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "lte",
+          "value": 40
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "avoid_feature_comparison_builders",
+      "kind": "avoid",
+      "priority": 1.5,
+      "message": "Avoid a feature-by-feature comparison with competitors. For a capable builder, the real alternative is their own roadmap.",
+      "when": [
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "id": "assume_diagnosis",
+      "kind": "assumption",
+      "priority": 3,
+      "message": "Test whether the buyer's explanation of the problem accounts for what they have actually observed, not just what they've concluded.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "assume_context_transfer",
+      "kind": "assumption",
+      "priority": 2.5,
+      "message": "Test whether lessons from their previous experience hold in this organization, with this team, at this scale.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "assume_objective_right",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "A clearly stated objective is not necessarily the right one. Check what achieving it would change for the buyer.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "relevant_experience",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "assume_awareness_depth",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "Check how deep their awareness goes. Knowing the names of approaches is not the same as understanding how they work.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 45
+        }
+      ]
+    },
+    {
+      "id": "assume_build_estimate",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "Test their estimate of what building and maintaining it themselves would really cost, including opportunity cost.",
+      "when": [
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "id": "assume_vague_start",
+      "kind": "assumption",
+      "priority": 1.5,
+      "message": "Assume nothing about priorities. A vague objective may mean the buyer hasn't yet decided this matters enough to act on.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "watch_over_educating",
+      "kind": "watchout",
+      "priority": 3,
+      "message": "Over-educating an experienced buyer can read as condescension and shorten the conversation.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 55
+        }
+      ]
+    },
+    {
+      "id": "watch_confident_wrong",
+      "kind": "watchout",
+      "priority": 3,
+      "message": "Challenging a confident diagnosis too early can trigger defensiveness. Earn the right to reframe by showing you understand their view first.",
+      "when": [
+        {
+          "motion": "reframing",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "watch_solutioneering",
+      "kind": "watchout",
+      "priority": 2,
+      "message": "Watch for jumping to solutions before the problem is understood; it feels productive but leaves the real obstacles untouched.",
+      "when": [
+        {
+          "motion": "discovery",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "watch_buyer_overconfidence",
+      "kind": "watchout",
+      "priority": 2,
+      "message": "Fluent buyers can sound more certain than they are. Confidence is not evidence of competence here.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 45
+        }
+      ]
+    },
+    {
+      "id": "watch_buyer_overwhelmed",
+      "kind": "watchout",
+      "priority": 1.5,
+      "message": "Too much information too early can overwhelm a buyer who has no framework yet for sorting it.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "watch_internal_champion",
+      "kind": "watchout",
+      "priority": 2,
+      "message": "A capable internal team may be quietly sceptical of buying. Make sure the person you are talking to can win that argument internally.",
+      "when": [
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "gte",
+          "value": 55
+        }
+      ]
+    }
+  ]
+}
