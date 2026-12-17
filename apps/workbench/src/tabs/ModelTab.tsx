@@ -8,6 +8,9 @@ import {
   renameMotion,
   uniqueId,
   type ModelConfig,
+  type Tactic,
+  SCORE_BUCKETS,
+  bucketRange,
 } from "@adaptive-selling/model-engine";
 import { Field, NumInput } from "../fields";
 
@@ -146,6 +149,59 @@ export function ModelTab({ config, onChange }: Props) {
                 <Field label="Baseline (0–100)"><NumInput value={m.baseline} min={0} max={100} onChange={(n) => set({ baseline: n ?? 0 })} /></Field>
                 <Field label="Purpose" wide><input type="text" value={m.purpose} onChange={(e) => set({ purpose: e.target.value })} /></Field>
               </div>
+              <details className="tactics-editor">
+                <summary>Tactics ({m.tactics?.length ?? 0})</summary>
+                <p className="muted small" style={{ margin: "6px 0" }}>
+                  The simulator lists every tactic ticked for the bucket the motion's score falls in. A tactic can be ticked for several buckets.
+                </p>
+                {(m.tactics ?? []).map((t) => {
+                  const all = m.tactics ?? [];
+                  const setT = (patch: Partial<Tactic>) => set({ tactics: all.map((x) => (x.id === t.id ? { ...x, ...patch } : x)) });
+                  return (
+                    <div key={t.id} className="row-card">
+                      <div className="row-actions">
+                        <button className="btn btn-sm btn-danger" onClick={() => set({ tactics: all.filter((x) => x.id !== t.id) })}>Remove</button>
+                      </div>
+                      <div className="grid-fields">
+                        <Field label="Label"><input type="text" value={t.label} onChange={(e) => setT({ label: e.target.value })} /></Field>
+                        <Field label="Id"><IdInput value={t.id} onCommit={(v) => setT({ id: uniqueId(v, taken(all)) })} /></Field>
+                        <Field label="What the seller does" wide><input type="text" value={t.description} onChange={(e) => setT({ description: e.target.value })} /></Field>
+                      </div>
+                      <div className="bucket-row" role="group" aria-label="Score buckets">
+                        <span className="muted small">Shown at score:</span>
+                        {Array.from({ length: SCORE_BUCKETS }, (_, b) => (
+                          <label key={b} className="bucket-chip">
+                            <input
+                              type="checkbox"
+                              checked={t.buckets.includes(b)}
+                              onChange={(e) => setT({ buckets: e.target.checked ? [...t.buckets, b].sort() : t.buckets.filter((x) => x !== b) })}
+                            />
+                            {bucketRange(b)}
+                          </label>
+                        ))}
+                        <span className="bucket-presets">
+                          <button className="btn btn-sm" onClick={() => setT({ buckets: Array.from({ length: SCORE_BUCKETS }, (_, b) => b) })}>All</button>
+                          <button className="btn btn-sm" onClick={() => setT({ buckets: [0, 1, 2] })} title={`Buckets ${bucketRange(0).split("–")[0]}–${bucketRange(2).split("–")[1]}`}>
+                            Lower ({bucketRange(0).split("–")[0]}–{bucketRange(2).split("–")[1]})
+                          </button>
+                          <button className="btn btn-sm" onClick={() => setT({ buckets: [2, 3, 4] })}>
+                            Higher ({bucketRange(2).split("–")[0]}–{bucketRange(4).split("–")[1]})
+                          </button>
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+                <button
+                  className="btn btn-sm"
+                  onClick={() => {
+                    const all = m.tactics ?? [];
+                    set({ tactics: [...all, { id: uniqueId("new tactic", taken(all)), label: "New tactic", description: "", buckets: [2] }] });
+                  }}
+                >
+                  + Add tactic
+                </button>
+              </details>
             </div>
           );
         })}

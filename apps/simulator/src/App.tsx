@@ -8,7 +8,7 @@ import {
   type BuyerProfile,
   type ModelConfig,
 } from "@adaptive-selling/model-engine";
-import { Breakdown, Observations, ProfileControls, RadarChart, SERIES_COLORS } from "@adaptive-selling/shared-ui";
+import { Breakdown, Observations, ProfileControls, RadarChart, RankedMotions, SERIES_COLORS } from "@adaptive-selling/shared-ui";
 import { defaultConfig } from "../../../config";
 import { scenarios } from "../../../scenarios";
 
@@ -24,7 +24,6 @@ export function App() {
 
   const result = useMemo(() => evaluate(config, profile), [config, profile]);
   const ranking = useMemo(() => rankMotions(config, result.scores), [config, result]);
-  const motionById = new Map(config.motions.map((m) => [m.id, m]));
 
   const applyScenario = (id: string) => {
     setScenarioId(id);
@@ -65,9 +64,20 @@ export function App() {
     <>
       <header className="app-header">
         <h1>Adaptive Selling Simulator</h1>
+        <p className="intro">
+          The best sellers adapt their approach almost effortlessly. They don't do one type of selling, and they don't
+          just use whatever method the company prescribes (Challenger, SPIN, Sandler…). They read the buyer in front of
+          them and shift between educating, diagnosing, reframing, validating and differentiating, often within a single
+          conversation.
+        </p>
         <p>
-          Buyers aren't simply more or less sophisticated; they have different configurations of capabilities. Shape a
-          buyer below and see the blend of selling motions that configuration calls for.
+          The marketers who create sales collateral do the same thing, whether explicitly or ad hoc: they decide what a
+          particular buyer needs to hear and write for that.
+        </p>
+        <p>
+          This tool is my attempt to capture what great sellers do and how they adapt. Buyers aren't simply more or less
+          sophisticated; they have different configurations of capabilities. Shape a buyer below and see the blend of
+          selling motions that configuration calls for.
         </p>
       </header>
 
@@ -102,16 +112,9 @@ export function App() {
           <section className="panel" aria-label="Suggested selling profile">
             <h2>Suggested selling profile</h2>
             <RadarChart motions={config.motions} series={[{ id: "buyer", label: "Buyer", color: SERIES_COLORS[0], values: result.scores }]} />
-            <ul className="motion-list">
-              {ranking.map((id) => (
-                <li key={id} title={motionById.get(id)!.purpose}>
-                  <span>{motionById.get(id)!.label}</span>
-                  <strong>{Math.round(result.scores[id])}</strong>
-                </li>
-              ))}
-            </ul>
+            <RankedMotions config={config} scores={result.scores} ranking={ranking} />
             <p className="muted" style={{ fontSize: "0.82rem", marginBottom: 0 }}>
-              Scores are independent intensities from 0 to 100, not shares of a whole. Hover a motion to see its purpose.
+              Scores are independent intensities from 0 to 100, not shares of a whole. Click a motion to see tactics for its current score.
             </p>
           </section>
 

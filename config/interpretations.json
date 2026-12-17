@@ -240,11 +240,6 @@
           "dimension": "execution_capability",
           "op": "gte",
           "value": 70
-        },
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 50
         }
       ]
     },
@@ -330,11 +325,6 @@
           "dimension": "execution_capability",
           "op": "gte",
           "value": 65
-        },
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 50
         }
       ]
     },
@@ -446,11 +436,6 @@
           "dimension": "implementation_experience",
           "op": "gte",
           "value": 55
-        },
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 50
         }
       ]
     },
@@ -469,24 +454,6 @@
           "dimension": "solution_evaluation",
           "op": "lte",
           "value": 40
-        }
-      ]
-    },
-    {
-      "id": "emph_honest_build_cost",
-      "kind": "emphasize",
-      "priority": 2.5,
-      "message": "They believe they can build this, but their track record does not clearly back that up. Make cost of ownership concrete: build time, ongoing maintenance, and what the team would stop doing.",
-      "when": [
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 65
-        },
-        {
-          "dimension": "execution_capability",
-          "op": "lte",
-          "value": 45
         }
       ]
     },
@@ -518,42 +485,6 @@
           "dimension": "solution_awareness",
           "op": "lte",
           "value": 50
-        }
-      ]
-    },
-    {
-      "id": "assume_build_basis",
-      "kind": "assumption",
-      "priority": 2.5,
-      "message": "Test the basis for their confidence: what has this team shipped and maintained at this scale before, and who would own it in year two?",
-      "when": [
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 65
-        },
-        {
-          "dimension": "execution_capability",
-          "op": "lte",
-          "value": 50
-        }
-      ]
-    },
-    {
-      "id": "watch_underconfident_capable",
-      "kind": "watchout",
-      "priority": 2.5,
-      "message": "This team may be underrating itself. Overstating how hard this is to win the deal can backfire when they realise they could have done it.",
-      "when": [
-        {
-          "dimension": "build_confidence",
-          "op": "lte",
-          "value": 35
-        },
-        {
-          "dimension": "execution_capability",
-          "op": "gte",
-          "value": 60
         }
       ]
     },

@@ -240,33 +240,9 @@ describe("belief versus reality", () => {
     expect(cannotEvaluate - unsureCannotEvaluate).toBeGreaterThanOrEqual(25);
   });
 
-  it("is symmetrical on the execution side: overconfident and underconfident builders differ", () => {
-    const capable = { execution_capability: 40 };
-    const overconfident = score({ ...capable, build_confidence: 90 }, "differentiation");
-    const realistic = score({ ...capable, build_confidence: 40 }, "differentiation");
-    expect(overconfident - realistic).toBeGreaterThanOrEqual(25);
-
-    const strong = { execution_capability: 85, implementation_experience: 85 };
-    const believes = score({ ...strong, build_confidence: 90 }, "differentiation");
-    const doubts = score({ ...strong, build_confidence: 20 }, "differentiation");
-    expect(believes - doubts).toBeGreaterThanOrEqual(25);
-  });
-
-  it("does not penalize a buyer whose build confidence was simply left at the default", () => {
-    const strong = { execution_capability: 85, implementation_experience: 85 };
-    const ix = evaluate(defaultConfig, strong).breakdown.differentiation.interactions.find(
-      (i) => i.id === "can_build_and_has_built",
-    );
-    expect(ix?.activation).toBe(1);
-  });
-
-  it("fires the matching observations and withholds irrelevant build rules from doubters", () => {
+  it("fires the matching observation for a certain buyer who cannot evaluate", () => {
     const ids = (v: Record<string, number>) => evaluate(defaultConfig, v).observations.map((o) => o.id);
     expect(ids({ solution_conviction: 90, solution_evaluation: 20 })).toContain("emph_test_chosen_solution");
-    expect(ids({ build_confidence: 90, execution_capability: 35 })).toContain("emph_honest_build_cost");
-    const doubter = ids({ build_confidence: 15, execution_capability: 85, implementation_experience: 80 });
-    expect(doubter).toContain("watch_underconfident_capable");
-    expect(doubter).not.toContain("assume_build_estimate");
   });
 });
 

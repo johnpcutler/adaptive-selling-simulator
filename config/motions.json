@@ -4,31 +4,391 @@
       "id": "education",
       "label": "Education",
       "purpose": "Expand the buyer's understanding of what's possible.",
-      "baseline": 40
+      "baseline": 40,
+      "tactics": [
+        {
+          "id": "don_t_teach",
+          "label": "Don't teach",
+          "description": "They already know the space. Skip the overview; explaining here reads as condescending.",
+          "buckets": [
+            0
+          ]
+        },
+        {
+          "id": "answer_on_request",
+          "label": "Answer on request",
+          "description": "Answer questions as they come up and leave it at that.",
+          "buckets": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "short_note_for_a_specific_gap",
+          "label": "Short note for a specific gap",
+          "description": "Send a one-pager or link covering the one thing they asked about.",
+          "buckets": [
+            1
+          ]
+        },
+        {
+          "id": "targeted_concept_briefing",
+          "label": "Targeted concept briefing",
+          "description": "Cover the few concepts they're missing, in their own terms, in one short session.",
+          "buckets": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "peer_examples",
+          "label": "Peer examples",
+          "description": "Show how comparable organizations approached the same objective, and what they learned.",
+          "buckets": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "landscape_walkthrough",
+          "label": "Landscape walkthrough",
+          "description": "Map the main approaches, including ones that aren't yours, so they know what exists.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "shared_vocabulary_and_criteria",
+          "label": "Shared vocabulary and criteria",
+          "description": "Give them the language and criteria to judge options, without steering them to your answer.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "working_session",
+          "label": "Working session",
+          "description": "Run a hands-on session where they try the ideas on their own situation.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "staged_path",
+          "label": "Staged path",
+          "description": "Lay out a staged journey from where they are today, so the end state feels reachable.",
+          "buckets": [
+            4
+          ]
+        }
+      ]
     },
     {
       "id": "discovery",
       "label": "Discovery & diagnosis",
       "purpose": "Jointly understand the objective, context, and obstacles.",
-      "baseline": 40
+      "baseline": 40,
+      "tactics": [
+        {
+          "id": "confirm_don_t_probe",
+          "label": "Confirm, don't probe",
+          "description": "Objective and problem are already clear. Check your understanding in a couple of questions and move on.",
+          "buckets": [
+            0
+          ]
+        },
+        {
+          "id": "ask_who_decides_and_what_constrains_them",
+          "label": "Ask who decides and what constrains them",
+          "description": "Keep it to a few targeted questions: budget, timing, decision process.",
+          "buckets": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "define_success",
+          "label": "Define success",
+          "description": "Work out what success looks like, how it would be measured, and who cares.",
+          "buckets": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "current_state_conversation",
+          "label": "Current-state conversation",
+          "description": "One structured conversation on how things work today and what's getting in the way.",
+          "buckets": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "walk_through_their_process_or_data",
+          "label": "Walk through their process or data",
+          "description": "Go through their actual process or numbers together to find where the real obstacles are.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "map_stakeholders",
+          "label": "Map stakeholders",
+          "description": "Find out how different people in the organization see the problem and what each wants.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "review_prior_attempts",
+          "label": "Review prior attempts",
+          "description": "Ask what they've already tried, what happened, and what they concluded from it.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "investigate_together_first",
+          "label": "Investigate together first",
+          "description": "Co-investigate the objective and the problem before proposing anything.",
+          "buckets": [
+            4
+          ]
+        }
+      ]
     },
     {
       "id": "reframing",
       "label": "Reframing",
       "purpose": "Challenge or expand the buyer's existing understanding.",
-      "baseline": 25
+      "baseline": 25,
+      "tactics": [
+        {
+          "id": "build_on_their_framing",
+          "label": "Build on their framing",
+          "description": "Their understanding is sound. Accept how they see it and build from there.",
+          "buckets": [
+            0
+          ]
+        },
+        {
+          "id": "ask_questions_that_test_assumptions",
+          "label": "Ask questions that test assumptions",
+          "description": "Ask questions that let them test their own assumptions. Make no claims of your own yet.",
+          "buckets": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "offer_another_view_as_a_hypothesis",
+          "label": "Offer another view as a hypothesis",
+          "description": "Put one alternative perspective forward as a hypothesis, with evidence, and invite their reaction.",
+          "buckets": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "restate_their_view_first",
+          "label": "Restate their view first",
+          "description": "Describe their view back until they agree you have it right, before you challenge any of it.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "lead_with_an_insight",
+          "label": "Lead with an insight",
+          "description": "Open with an evidence-backed insight that contradicts part of their diagnosis.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "quantify_the_cost_of_the_status_quo",
+          "label": "Quantify the cost of the status quo",
+          "description": "Put a number on what the current approach is quietly costing.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "analogy_from_outside_their_field",
+          "label": "Analogy from outside their field",
+          "description": "Show how an adjacent field solved a structurally similar problem.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "question_the_goal_itself",
+          "label": "Question the goal itself",
+          "description": "Test whether the stated objective is the right one, or a proxy for something else. Expect pushback.",
+          "buckets": [
+            4
+          ]
+        }
+      ]
     },
     {
       "id": "validation",
       "label": "Solution validation",
       "purpose": "Establish whether a solution will work in the buyer's particular context.",
-      "baseline": 40
+      "baseline": 40,
+      "tactics": [
+        {
+          "id": "make_documentation_and_access_available",
+          "label": "Make documentation and access available",
+          "description": "Nothing to validate yet, or they'll test it themselves. Give them what they need and leave it there.",
+          "buckets": [
+            0
+          ]
+        },
+        {
+          "id": "offer_case_studies_and_references",
+          "label": "Offer case studies and references",
+          "description": "Make case studies and reference customers available if they ask.",
+          "buckets": [
+            1
+          ]
+        },
+        {
+          "id": "reference_call",
+          "label": "Reference call",
+          "description": "Connect them with a customer in a similar context who can speak to results and pitfalls.",
+          "buckets": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "fit_walkthrough",
+          "label": "Fit walkthrough",
+          "description": "Go through fit against their context: integrations, constraints, who would use it.",
+          "buckets": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "agree_what_would_count_as_working",
+          "label": "Agree what would count as working",
+          "description": "Settle the success criteria before testing anything.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "scoped_pilot",
+          "label": "Scoped pilot",
+          "description": "Run it on a small, real slice of their work so they see it work in their context.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "technical_fit_review",
+          "label": "Technical fit review",
+          "description": "Walk through architecture and integrations with their technical people before anything is built.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "independent_verification",
+          "label": "Independent verification",
+          "description": "Test the solution they've chosen against alternatives, with outside verification, and don't advance until it passes.",
+          "buckets": [
+            4
+          ]
+        }
+      ]
     },
     {
       "id": "differentiation",
       "label": "Differentiation",
       "purpose": "Establish why a solution is preferable to alternatives, including solving the problem internally.",
-      "baseline": 35
+      "baseline": 35,
+      "tactics": [
+        {
+          "id": "don_t_introduce_competitors",
+          "label": "Don't introduce competitors",
+          "description": "Comparison isn't on their mind. Spend the effort elsewhere.",
+          "buckets": [
+            0
+          ]
+        },
+        {
+          "id": "one_line_why_us",
+          "label": "One-line why-us",
+          "description": "State why you in a sentence, and only when they ask.",
+          "buckets": [
+            1
+          ]
+        },
+        {
+          "id": "map_capabilities_to_their_outcomes",
+          "label": "Map capabilities to their outcomes",
+          "description": "Tie what only you can do to the outcomes this buyer said they care about.",
+          "buckets": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "compare_on_their_criteria",
+          "label": "Compare on their criteria",
+          "description": "Compare against the few alternatives they're considering, using their own criteria.",
+          "buckets": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "detailed_head_to_head",
+          "label": "Detailed head-to-head",
+          "description": "Compare against each real alternative in detail, fairly.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "cost_of_building_it_themselves",
+          "label": "Cost of building it themselves",
+          "description": "Cost out doing it themselves honestly, including time, maintenance and opportunity cost.",
+          "buckets": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "total_risk_and_time_to_value",
+          "label": "Total risk and time to value",
+          "description": "Compare total risk and how fast each option delivers, not just features and price.",
+          "buckets": [
+            4
+          ]
+        }
+      ]
     }
   ]
 }

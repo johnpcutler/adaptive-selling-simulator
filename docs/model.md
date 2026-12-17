@@ -21,7 +21,6 @@ Everything below is defined in JSON under [`/config`](../config) and evaluated b
 | Solution | **Conviction about the solution** *(belief)* | Open-minded, no solution in mind | Certain which solution they need |
 | Execution | Independent execution capability | Highly dependent on external help | Can solve the problem independently |
 | Execution | Implementation experience | Little firsthand experience | Extensive experience in comparable contexts |
-| Execution | **Confidence in building it themselves** *(belief)* | Doubts they could do it | Certain they can build it |
 
 Distinctions the model tries to respect:
 
@@ -41,21 +40,18 @@ assesses it). The model gets interesting where the two diverge.
 | Objective | Objective clarity | Objective soundness |
 | Problem | Problem clarity (how firmly they hold a diagnosis) | Diagnostic accuracy |
 | Solution | Conviction about the solution | Solution awareness, solution evaluation capability |
-| Execution | Confidence in building it themselves | Independent execution capability, implementation experience |
 
 The gap, not the level of either side, drives the guidance. This is expressed with ordinary interactions ("high belief
 and low reality"), so no special mechanism is needed:
 
 - **Belief outruns reality** (overconfidence): reframing, validation and an honest conversation about cost. *Clear
-  objective that may be the wrong one*, *certain of a solution they can't evaluate* and *confident they can build it, but
-  capability is middling* are all interactions, one per stage.
-- **Reality outruns belief** (underconfidence): the buyer is unlikely to act on a capability they don't believe they have.
-  For example, a capable team that doubts it could build the product is unlikely to treat building as a real option, so the
-  build-versus-buy interaction requires build confidence too, and a watch-out warns against overstating the difficulty.
+  objective that may be the wrong one* and *certain of a solution they can't evaluate* are interactions, one per stage.
+- **Reality outruns belief** (underconfidence): the buyer may not act on what is true. The model does not yet express
+  this on the execution side: it has no dimension for how confident a buyer is that they could build it themselves.
 - **Both high** (capable *and* convinced): the strongest case for differentiation. The buyer's own team is the competitor.
 - **Both low**: education and discovery.
 
-Direct influences of the two belief dimensions are deliberately small or limited to one motion. They say what the belief
+Direct influences of the belief dimensions are deliberately small or limited to one motion. They say what the belief
 means taken at face value; interactions correct for it where reality disagrees.
 
 Where a belief is **conditional on there being one**, the model uses a conditional influence (next section): diagnostic
@@ -130,10 +126,18 @@ breaks that.
 the configuration says. The scenarios, and feedback from practitioners, are how you judge whether the configuration itself
 makes sense. Passing scenarios is necessary, not sufficient.
 
+## Tactics
+
+Each motion has a pool of **tactics**: concrete things a seller does. Every tactic belongs to one motion and is tagged
+with the score buckets where it applies. Buckets are 20 points wide (0–19, 20–39, 40–59, 60–79, 80–100), and a tactic can
+be tagged for several of them. In the simulator, expanding a motion lists the tactics tagged for the bucket its score
+falls in. Tactics are guidance only; they never change a score. They live in `config/motions.json` and can be edited on the
+workbench's Model tab.
+
 ## Known limitations
 
 - Weights, thresholds and rules are informed guesses.
 - A single buyer; no stakeholders, organizations or time.
 - "What's actually the case" is always the seller's assessment. Objective soundness in particular is hard to judge before discovery. Experience is not yet split into general vs. context-specific.
-- Conviction and build confidence describe how strongly a belief is held, not how open the buyer is to being challenged. A strongly held wrong belief probably calls for a different posture, not just more reframing.
+- Conviction describes how strongly a belief is held, not how open the buyer is to being challenged. A strongly held wrong belief probably calls for a different posture, not just more reframing.
 - Scores saturate at 0 and 100, so very strong buyers lose some resolution at the extremes.

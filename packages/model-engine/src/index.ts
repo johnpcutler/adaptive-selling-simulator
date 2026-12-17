@@ -5,3 +5,4 @@ export * from "./validate";
 export * from "./io";
 export * from "./analysis";
 export * from "./edit";
+export * from "./buckets";

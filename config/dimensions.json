@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "Adaptive Selling — default model",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "Provisional hypotheses about how buyer characteristics shape the appropriate selling motion. Several dimensions describe what the buyer believes and others what is actually the case; the gap between them drives much of the guidance. Not empirically validated."
   },
   "categories": [
@@ -106,14 +106,6 @@
       "description": "Firsthand experience implementing solutions, as distinct from experience pursuing the objective.",
       "low": "Little firsthand implementation experience",
       "high": "Extensive experience implementing solutions in comparable contexts"
-    },
-    {
-      "id": "build_confidence",
-      "label": "Confidence in building it themselves",
-      "category": "execution",
-      "description": "How strongly the buyer believes they could build and run this internally. This is what they believe, not whether it is true; compare it with their actual execution capability.",
-      "low": "Doubts they could do it themselves",
-      "high": "Certain they can build it themselves"
     }
   ]
 }

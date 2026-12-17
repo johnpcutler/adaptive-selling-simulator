@@ -57,3 +57,11 @@ table.plain th:first-child, table.plain td:first-child { text-align: left; }
 .delta-pos { color: var(--pos); font-weight: 600; } .delta-neg { color: var(--neg); font-weight: 600; }
 .cond-btn { padding: 1px 6px; font-size: 0.72rem; color: var(--muted); }
 .cond-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+.tactics-editor { margin-top: 10px; }
+.tactics-editor > summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; padding: 4px 0; }
+.tactics-editor .row-card { margin-top: 8px; background: #faf9f6; }
+
+.bucket-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
+.bucket-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); cursor: pointer; }
+.bucket-presets { margin-left: auto; display: inline-flex; gap: 6px; }

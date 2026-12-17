@@ -79,8 +79,8 @@
     },
     {
       "id": "can_build_and_has_built",
-      "label": "Can build it themselves, has before, and believes it",
-      "description": "The main competitor is the buyer's own team. Only when they also believe they can: a capable team that doubts itself is unlikely to build.",
+      "label": "Can build it themselves, and has before",
+      "description": "The main competitor is the buyer's own team.",
       "when": [
         {
           "dimension": "execution_capability",
@@ -91,11 +91,6 @@
           "dimension": "implementation_experience",
           "op": "gte",
           "value": 65
-        },
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 50
         }
       ],
       "effects": [
@@ -213,37 +208,6 @@
         },
         {
           "motion": "validation",
-          "points": 20
-        },
-        {
-          "motion": "discovery",
-          "points": 10
-        }
-      ]
-    },
-    {
-      "id": "build_confidence_exceeds_capability",
-      "label": "Confident they can build it, but capability is middling",
-      "description": "Belief outruns reality on the execution side: the build estimate is likely optimistic. Build-versus-buy needs an honest cost conversation.",
-      "when": [
-        {
-          "dimension": "build_confidence",
-          "op": "gte",
-          "value": 65
-        },
-        {
-          "dimension": "execution_capability",
-          "op": "lte",
-          "value": 45
-        }
-      ],
-      "effects": [
-        {
-          "motion": "differentiation",
-          "points": 15
-        },
-        {
-          "motion": "reframing",
           "points": 20
         },
         {

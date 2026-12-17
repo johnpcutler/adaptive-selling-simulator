@@ -26,6 +26,26 @@ export interface Motion {
   purpose: string;
   /** Score when every contribution is neutral. */
   baseline: number;
+  /**
+   * Concrete ways to carry out this motion. Each tactic is tagged with the score
+   * buckets where it applies, and the simulator lists the ones tagged for the
+   * motion's current bucket.
+   */
+  tactics?: Tactic[];
+}
+
+/** A concrete thing a seller does. Tactics do not affect scores. */
+export interface Tactic {
+  id: string;
+  label: string;
+  /** What the seller actually does. */
+  description: string;
+  /**
+   * The score buckets in which this tactic applies. Buckets are numbered from 0
+   * and are 20 points wide: 0 = 0–19, 1 = 20–39, 2 = 40–59, 3 = 60–79, 4 = 80–100.
+   * A tactic can belong to several buckets.
+   */
+  buckets: number[];
 }
 
 /**

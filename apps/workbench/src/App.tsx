@@ -8,7 +8,7 @@ import {
   type ModelConfig,
   type Scenario,
 } from "@adaptive-selling/model-engine";
-import { Breakdown, Observations, ProfileControls, RadarChart, SERIES_COLORS } from "@adaptive-selling/shared-ui";
+import { Breakdown, Observations, ProfileControls, RadarChart, RankedMotions, SERIES_COLORS } from "@adaptive-selling/shared-ui";
 import { defaultConfig } from "../../../config";
 import { scenarios as defaultScenarios } from "../../../scenarios";
 import { usePersistentState } from "./fields";
@@ -34,9 +34,9 @@ const TABS = [
 type TabId = (typeof TABS)[number][0];
 
 export function App() {
-  const [draft, setDraft] = usePersistentState<ModelConfig>("asw.workbench.config.v2", defaultConfig);
-  const [reference, setReference] = usePersistentState<ModelConfig>("asw.workbench.reference.v2", defaultConfig);
-  const [scenarios, setScenarios] = usePersistentState<Scenario[]>("asw.workbench.scenarios.v2", defaultScenarios);
+  const [draft, setDraft] = usePersistentState<ModelConfig>("asw.workbench.config.v3", defaultConfig);
+  const [reference, setReference] = usePersistentState<ModelConfig>("asw.workbench.reference.v3", defaultConfig);
+  const [scenarios, setScenarios] = usePersistentState<Scenario[]>("asw.workbench.scenarios.v3", defaultScenarios);
   const [tab, setTab] = useState<TabId>("model");
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -129,6 +129,12 @@ export function App() {
                 <li key={id}>{config.motions.find((m) => m.id === id)?.label}<strong>{result.scores[id].toFixed(1)}</strong></li>
               ))}
             </ol>
+          </section>
+          <section className="panel">
+            <details>
+              <summary className="panel-summary">Tactics at these scores</summary>
+              <RankedMotions config={config} scores={result.scores} ranking={ranking} />
+            </details>
           </section>
           <section className="panel">
             <details open>

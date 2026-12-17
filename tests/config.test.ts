@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  SCORE_BUCKETS,
+  activeTactics,
+  bucketRange,
+  scoreBucket,
   assembleConfig,
   assertValidConfig,
   ConfigValidationError,
@@ -22,8 +26,8 @@ describe("configuration validation", () => {
   });
 
   it("matches the expected shape of the default model", () => {
-    // v0.1 shipped eight dimensions; v0.2 added solution_conviction, build_confidence and objective_soundness.
-    expect(defaultConfig.dimensions).toHaveLength(11);
+    // v0.1 shipped eight dimensions; v0.2 added solution_conviction and objective_soundness.
+    expect(defaultConfig.dimensions).toHaveLength(10);
     expect(defaultConfig.categories).toHaveLength(4);
     expect(defaultConfig.motions).toHaveLength(5);
   });
@@ -89,7 +93,7 @@ describe("configuration validation", () => {
       }
       for (const m of s.expectedEmphasis) expect(motions.has(m), `${s.id}: unknown motion ${m}`).toBe(true);
     }
-    expect(scenarios.length).toBeGreaterThanOrEqual(11);
+    expect(scenarios.length).toBeGreaterThanOrEqual(9);
   });
 });
 
@@ -196,5 +200,62 @@ describe("configuration import and export", () => {
     bad.influences[0].dimension = "ghost";
     expect(() => importConfig(bad)).toThrow(ConfigValidationError);
     expect(() => exportConfig({ ...clone(), motions: [] } as ModelConfig)).toThrow(ConfigValidationError);
+  });
+});
+
+describe("tactics", () => {
+  it("ships a pool of tactics per motion, with something to show in every score bucket", () => {
+    for (const m of defaultConfig.motions) {
+      expect(m.tactics!.length, m.id).toBeGreaterThanOrEqual(5);
+      expect(new Set(m.tactics!.map((t) => t.id)).size).toBe(m.tactics!.length);
+      for (let b = 0; b < SCORE_BUCKETS; b++) {
+        expect(activeTactics(m, b * 20 + 1).tactics.length, `${m.id} bucket ${b}`).toBeGreaterThan(0);
+      }
+    }
+    expect(validateConfig(defaultConfig)).toEqual([]);
+  });
+
+  it("groups scores into five 20-point buckets, with 100 in the top one", () => {
+    const at = (s: number) => scoreBucket(s);
+    expect([at(0), at(19.9), at(20), at(59.9), at(60), at(80), at(100)]).toEqual([0, 0, 1, 2, 3, 4, 4]);
+    expect(bucketRange(0)).toBe("0–19");
+    expect(bucketRange(4)).toBe("80–100");
+  });
+
+  it("lists every tactic tagged for the bucket, including tactics shared across buckets", () => {
+    const m = {
+      ...defaultConfig.motions[0],
+      tactics: [
+        { id: "a", label: "A", description: "a", buckets: [0, 1] },
+        { id: "b", label: "B", description: "b", buckets: [1, 2] },
+        { id: "c", label: "C", description: "c", buckets: [4] },
+      ],
+    };
+    const ids = (s: number) => activeTactics(m, s).tactics.map((t) => t.id);
+    expect([ids(10), ids(30), ids(50), ids(70), ids(95)]).toEqual([["a"], ["a", "b"], ["b"], [], ["c"]]);
+  });
+
+  it("rejects duplicate ids and bad bucket lists", () => {
+    const bad = (buckets: unknown) =>
+      validateConfig({
+        ...defaultConfig,
+        motions: defaultConfig.motions.map((m, i) => (i === 0 ? { ...m, tactics: [{ id: "a", label: "A", description: "x", buckets: buckets as number[] }] } : m)),
+      });
+    expect(bad([]).some((e) => e.includes("buckets must be"))).toBe(true);
+    expect(bad([5]).some((e) => e.includes("buckets must be"))).toBe(true);
+    expect(bad([1.5]).some((e) => e.includes("buckets must be"))).toBe(true);
+    expect(bad([0, 1])).toEqual([]);
+    const dup = validateConfig({
+      ...defaultConfig,
+      motions: defaultConfig.motions.map((m, i) =>
+        i === 0 ? { ...m, tactics: [{ id: "a", label: "A", description: "x", buckets: [0] }, { id: "a", label: "B", description: "y", buckets: [1] }] } : m,
+      ),
+    });
+    expect(dup.some((e) => e.includes("Duplicate tactic id"))).toBe(true);
+  });
+
+  it("models without tactics remain valid", () => {
+    const motions = defaultConfig.motions.map(({ tactics: _t, ...m }) => m);
+    expect(validateConfig({ ...defaultConfig, motions })).toEqual([]);
   });
 });

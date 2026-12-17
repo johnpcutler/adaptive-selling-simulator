@@ -1,3 +1,4 @@
+import { SCORE_BUCKETS } from "./buckets";
 import { curveRegistry } from "./curves";
 import type { Condition, ModelConfig } from "./types";
 
@@ -87,6 +88,29 @@ export function validateConfig(input: unknown): string[] {
       if (cond.ramp !== undefined && (!isNum(cond.ramp) || cond.ramp <= 0)) errors.push(`${w} ramp must be > 0.`);
     });
   };
+
+  config.motions.forEach((m) => {
+    if (m.tactics === undefined) return;
+    if (!Array.isArray(m.tactics)) {
+      errors.push(`Motion "${m.id}" tactics must be an array.`);
+      return;
+    }
+    m.tactics.forEach((t, j) => {
+      const where = `motions["${m.id}"].tactics[${j}]`;
+      if (!isObj(t) || !isStr(t.id) || !isStr(t.label)) {
+        errors.push(`${where} needs "id" and "label".`);
+        return;
+      }
+      if (!isStr(t.description)) errors.push(`${where} needs a "description".`);
+      if (
+        !Array.isArray(t.buckets) ||
+        t.buckets.length === 0 ||
+        t.buckets.some((b) => !Number.isInteger(b) || b < 0 || b >= SCORE_BUCKETS)
+      )
+        errors.push(`${where} buckets must be a non-empty list of whole numbers from 0 to ${SCORE_BUCKETS - 1}.`);
+    });
+    for (const d of dupes(m.tactics.map((x) => x?.id))) errors.push(`Duplicate tactic id "${d}" in motion "${m.id}".`);
+  });
 
   const pairs = new Set<string>();
   config.influences.forEach((inf, i) => {

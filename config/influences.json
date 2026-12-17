@@ -117,12 +117,6 @@
       "weight": 10
     },
     {
-      "dimension": "build_confidence",
-      "motion": "differentiation",
-      "weight": 20,
-      "note": "Belief only: if they think they can build it, build-versus-buy is a live question whether or not they can. Weighted comparably to actual capability."
-    },
-    {
       "dimension": "objective_soundness",
       "motion": "reframing",
       "weight": -15,

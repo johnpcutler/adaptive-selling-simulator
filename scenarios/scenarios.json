@@ -14,7 +14,6 @@
         "execution_capability": 15,
         "implementation_experience": 10,
         "solution_conviction": 20,
-        "build_confidence": 15,
         "objective_soundness": 50
       },
       "expectedEmphasis": [
@@ -36,7 +35,6 @@
         "execution_capability": 60,
         "implementation_experience": 75,
         "solution_conviction": 70,
-        "build_confidence": 55,
         "objective_soundness": 80
       },
       "expectedEmphasis": [
@@ -58,7 +56,6 @@
         "execution_capability": 50,
         "implementation_experience": 50,
         "solution_conviction": 75,
-        "build_confidence": 50,
         "objective_soundness": 45
       },
       "expectedEmphasis": [
@@ -80,7 +77,6 @@
         "execution_capability": 30,
         "implementation_experience": 30,
         "solution_conviction": 30,
-        "build_confidence": 30,
         "objective_soundness": 60
       },
       "expectedEmphasis": [
@@ -101,7 +97,6 @@
         "execution_capability": 45,
         "implementation_experience": 25,
         "solution_conviction": 55,
-        "build_confidence": 40,
         "objective_soundness": 55
       },
       "expectedEmphasis": [
@@ -123,7 +118,6 @@
         "execution_capability": 90,
         "implementation_experience": 85,
         "solution_conviction": 70,
-        "build_confidence": 90,
         "objective_soundness": 75
       },
       "expectedEmphasis": [
@@ -144,7 +138,6 @@
         "execution_capability": 35,
         "implementation_experience": 40,
         "solution_conviction": 40,
-        "build_confidence": 35,
         "objective_soundness": 55
       },
       "expectedEmphasis": [
@@ -166,54 +159,10 @@
         "solution_conviction": 90,
         "execution_capability": 40,
         "implementation_experience": 40,
-        "build_confidence": 40,
         "objective_soundness": 50
       },
       "expectedEmphasis": [
         "reframing",
-        "validation"
-      ]
-    },
-    {
-      "id": "overconfident_builder",
-      "name": "Overconfident builder",
-      "description": "Sure they can build it in a quarter. Their record suggests otherwise.",
-      "values": {
-        "objective_clarity": 60,
-        "relevant_experience": 50,
-        "problem_clarity": 60,
-        "diagnostic_accuracy": 55,
-        "solution_awareness": 45,
-        "solution_evaluation": 45,
-        "solution_conviction": 50,
-        "execution_capability": 40,
-        "implementation_experience": 35,
-        "build_confidence": 90,
-        "objective_soundness": 50
-      },
-      "expectedEmphasis": [
-        "differentiation",
-        "reframing"
-      ]
-    },
-    {
-      "id": "underconfident_capable",
-      "name": "Capable but underconfident team",
-      "description": "Could build it, and would do it well, but doesn't believe it. Unlikely to treat building as a real option.",
-      "values": {
-        "objective_clarity": 65,
-        "relevant_experience": 60,
-        "problem_clarity": 65,
-        "diagnostic_accuracy": 65,
-        "solution_awareness": 60,
-        "solution_evaluation": 60,
-        "solution_conviction": 50,
-        "execution_capability": 80,
-        "implementation_experience": 70,
-        "build_confidence": 20,
-        "objective_soundness": 70
-      },
-      "expectedEmphasis": [
         "validation"
       ]
     },
@@ -231,8 +180,7 @@
         "solution_evaluation": 45,
         "solution_conviction": 50,
         "execution_capability": 45,
-        "implementation_experience": 45,
-        "build_confidence": 50
+        "implementation_experience": 45
       },
       "expectedEmphasis": [
         "reframing",
