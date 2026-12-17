@@ -3,3 +3,11 @@ dist
 .DS_Store
 *.log
 .vite
+
+# Internal working files — not for public repo
+journey-review.md
+model-review.md
+revisions.md
+roadmap.md
+spec.md
+docs/model.md
