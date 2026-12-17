@@ -52,7 +52,7 @@ function selectNextActions(
   result: EvaluationResult,
   ranking: string[],
   posture: EngagementPosture,
-): { actions: TaggedAction[]; guidance: TaggedAction[] } {
+): { actions: TaggedAction[]; guidance: TaggedAction[]; phase1aCount: number } {
   const motionById = new Map(config.motions.map((m) => [m.id, m]));
   const requiredSet = new Set(result.tacticEffects.requiredTags);
 
@@ -99,7 +99,7 @@ function selectNextActions(
       gSeen.add(g.label);
       return true;
     });
-    return { actions: [], guidance: guidanceOut };
+    return { actions: [], guidance: guidanceOut, phase1aCount: 0 };
   }
 
   // --- Greedy set-cover for required tags ---
@@ -138,6 +138,8 @@ function selectNextActions(
       uncoveredTags.delete(tag);
     }
   }
+
+  const phase1aSelected = selectedActions.length;
 
   // Phase 1b: Cover remaining required tags (transaction/commitment)
   while (uncoveredTags.size > 0 && selectedActions.length < 5) {
@@ -201,7 +203,7 @@ function selectNextActions(
     selectedGuidance.push(g);
   }
 
-  return { actions: selectedActions, guidance: selectedGuidance };
+  return { actions: selectedActions, guidance: selectedGuidance, phase1aCount: phase1aSelected };
 }
 
 /**
@@ -245,7 +247,11 @@ export function NextActionSummary({ config, result, ranking }: Props) {
   }
 
   // 2. What should we do next? Greedy set-cover
-  const { actions: nextActions, guidance: guidanceItems } = selectNextActions(config, result, ranking, posture);
+  const { actions: nextActions, guidance: guidanceItems, phase1aCount } = selectNextActions(config, result, ranking, posture);
+
+  // Split into "do now" (Phase 1a: investigation/diagnosis) and "consider next" (Phase 1b + Phase 2)
+  const doNow = nextActions.slice(0, Math.max(phase1aCount, 1));
+  const considerNext = nextActions.slice(Math.max(phase1aCount, 1));
 
   // Coverage stats
   const reqTags = result.tacticEffects.requiredTags;
@@ -310,16 +316,25 @@ export function NextActionSummary({ config, result, ranking }: Props) {
         </section>
       )}
 
-      {nextActions.length > 0 && (
+      {doNow.length > 0 && (
         <section className="summary-section">
-          <h3>Do next</h3>
-          {distinctReqTags.size > 0 && (
-            <p className="summary-coverage">
-              Required-need coverage: {covered.length}/{distinctReqTags.size} distinct requirements
-            </p>
-          )}
+          <h3>Do now</h3>
           <ol>
-            {nextActions.map((a, i) => (
+            {doNow.map((a, i) => (
+              <li key={i}>
+                {a.label} <span className="summary-motion">({a.motion})</span>
+                {a.conditionTest && <span className="summary-condition-test"> [testing hypothesis]</span>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {considerNext.length > 0 && (
+        <section className="summary-section">
+          <h3>Consider next</h3>
+          <ol start={doNow.length + 1}>
+            {considerNext.map((a, i) => (
               <li key={i}>
                 {a.label} <span className="summary-motion">({a.motion})</span>
                 {a.conditionTest && <span className="summary-condition-test"> [testing hypothesis]</span>}
@@ -331,7 +346,7 @@ export function NextActionSummary({ config, result, ranking }: Props) {
 
       {nextActions.length === 0 && posture === "disengage" && (
         <section className="summary-section">
-          <h3>Do next</h3>
+          <h3>Do now</h3>
           <p className="summary-prereq">No immediate actions recommended. This buyer has likely selected another path.</p>
         </section>
       )}
