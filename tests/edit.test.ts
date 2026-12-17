@@ -32,7 +32,7 @@ describe("workbench editing helpers keep the model consistent", () => {
   it("removing a dimension or motion cascades and stays valid", () => {
     const a = removeDimension(defaultConfig, "diagnostic_accuracy");
     expect(validateConfig(a)).toEqual([]);
-    expect(a.dimensions).toHaveLength(7);
+    expect(a.dimensions).toHaveLength(defaultConfig.dimensions.length - 1);
     expect(a.influences.some((i) => i.dimension === "diagnostic_accuracy")).toBe(false);
     const b = removeMotion(defaultConfig, "education");
     expect(validateConfig(b)).toEqual([]);

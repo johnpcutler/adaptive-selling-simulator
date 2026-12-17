@@ -12,9 +12,14 @@
         "solution_awareness": 15,
         "solution_evaluation": 15,
         "execution_capability": 15,
-        "implementation_experience": 10
+        "implementation_experience": 10,
+        "solution_conviction": 20,
+        "build_confidence": 15
       },
-      "expectedEmphasis": ["education", "discovery"]
+      "expectedEmphasis": [
+        "education",
+        "discovery"
+      ]
     },
     {
       "id": "experienced_practitioner",
@@ -28,9 +33,14 @@
         "solution_awareness": 80,
         "solution_evaluation": 80,
         "execution_capability": 60,
-        "implementation_experience": 75
+        "implementation_experience": 75,
+        "solution_conviction": 70,
+        "build_confidence": 55
       },
-      "expectedEmphasis": ["validation", "differentiation"]
+      "expectedEmphasis": [
+        "validation",
+        "differentiation"
+      ]
     },
     {
       "id": "confident_misguided",
@@ -44,9 +54,14 @@
         "solution_awareness": 50,
         "solution_evaluation": 50,
         "execution_capability": 50,
-        "implementation_experience": 50
+        "implementation_experience": 50,
+        "solution_conviction": 75,
+        "build_confidence": 50
       },
-      "expectedEmphasis": ["reframing", "discovery"]
+      "expectedEmphasis": [
+        "reframing",
+        "discovery"
+      ]
     },
     {
       "id": "clear_objective_unclear_problem",
@@ -60,9 +75,13 @@
         "solution_awareness": 35,
         "solution_evaluation": 35,
         "execution_capability": 30,
-        "implementation_experience": 30
+        "implementation_experience": 30,
+        "solution_conviction": 30,
+        "build_confidence": 30
       },
-      "expectedEmphasis": ["discovery"]
+      "expectedEmphasis": [
+        "discovery"
+      ]
     },
     {
       "id": "experienced_unfamiliar_context",
@@ -76,9 +95,14 @@
         "solution_awareness": 55,
         "solution_evaluation": 55,
         "execution_capability": 45,
-        "implementation_experience": 25
+        "implementation_experience": 25,
+        "solution_conviction": 55,
+        "build_confidence": 40
       },
-      "expectedEmphasis": ["discovery", "validation"]
+      "expectedEmphasis": [
+        "discovery",
+        "validation"
+      ]
     },
     {
       "id": "can_build_internally",
@@ -92,9 +116,13 @@
         "solution_awareness": 70,
         "solution_evaluation": 65,
         "execution_capability": 90,
-        "implementation_experience": 85
+        "implementation_experience": 85,
+        "solution_conviction": 70,
+        "build_confidence": 90
       },
-      "expectedEmphasis": ["differentiation"]
+      "expectedEmphasis": [
+        "differentiation"
+      ]
     },
     {
       "id": "aware_cannot_evaluate",
@@ -108,9 +136,76 @@
         "solution_awareness": 85,
         "solution_evaluation": 15,
         "execution_capability": 35,
-        "implementation_experience": 40
+        "implementation_experience": 40,
+        "solution_conviction": 40,
+        "build_confidence": 35
       },
-      "expectedEmphasis": ["validation", "education"]
+      "expectedEmphasis": [
+        "validation",
+        "education"
+      ]
+    },
+    {
+      "id": "certain_of_wrong_solution",
+      "name": "Certain of the wrong solution",
+      "description": "Has decided what they need, and cannot test that decision. Belief outruns ability.",
+      "values": {
+        "objective_clarity": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 60,
+        "diagnostic_accuracy": 45,
+        "solution_awareness": 45,
+        "solution_evaluation": 25,
+        "solution_conviction": 90,
+        "execution_capability": 40,
+        "implementation_experience": 40,
+        "build_confidence": 40
+      },
+      "expectedEmphasis": [
+        "reframing",
+        "validation"
+      ]
+    },
+    {
+      "id": "overconfident_builder",
+      "name": "Overconfident builder",
+      "description": "Sure they can build it in a quarter. Their record suggests otherwise.",
+      "values": {
+        "objective_clarity": 60,
+        "relevant_experience": 50,
+        "problem_clarity": 60,
+        "diagnostic_accuracy": 55,
+        "solution_awareness": 45,
+        "solution_evaluation": 45,
+        "solution_conviction": 50,
+        "execution_capability": 40,
+        "implementation_experience": 35,
+        "build_confidence": 90
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "reframing"
+      ]
+    },
+    {
+      "id": "underconfident_capable",
+      "name": "Capable but underconfident team",
+      "description": "Could build it, and would do it well, but doesn't believe it. Unlikely to treat building as a real option.",
+      "values": {
+        "objective_clarity": 65,
+        "relevant_experience": 60,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 60,
+        "solution_conviction": 50,
+        "execution_capability": 80,
+        "implementation_experience": 70,
+        "build_confidence": 20
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
     }
   ]
 }

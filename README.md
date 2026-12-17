@@ -9,7 +9,7 @@ experience solving a problem, in a completely different context. Those differenc
 Selling analytics to a team of experienced data scientists means competing with what they could build; selling it to a
 company that merely aspires to be data-informed means partly educating and diagnosing.
 
-This tool lets you set eight buyer dimensions and see the blend of five selling motions that configuration calls for,
+This tool lets you set ten buyer dimensions and see the blend of five selling motions that configuration calls for,
 plus rule-based observations on what to emphasize, what to avoid, what to test and what to watch out for.
 
 > The weights and rules are **provisional hypotheses, not empirically validated findings**. The point is to make the
@@ -33,7 +33,8 @@ Requires Node 20+.
 
 ## The model in one minute
 
-Eight dimensions in four categories (Objective, Problem, Solution, Execution), each 0–100. Five motions (Education,
+Ten dimensions in four categories (Objective, Problem, Solution, Execution), each 0–100. Some describe what the buyer
+*believes* and others what is *actually the case*; the gap between them drives much of the guidance. Five motions (Education,
 Discovery & diagnosis, Reframing, Solution validation, Differentiation), each scored independently from 0–100:
 
 ```
@@ -41,7 +42,7 @@ motion score = baseline + direct influences + interaction effects      (bounded 
 ```
 
 Interactions capture what a weighted average can't, e.g. *high problem clarity + low diagnostic accuracy ⇒ lots of
-reframing*. Every score can be explained in terms of its contributing factors.
+reframing*, or *confident they can build it + middling capability ⇒ an honest cost-of-ownership conversation*. Every score can be explained in terms of its contributing factors.
 
 Full description and limitations: [`docs/model.md`](docs/model.md).
 

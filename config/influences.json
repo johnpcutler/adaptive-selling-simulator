@@ -97,6 +97,23 @@
       "dimension": "implementation_experience",
       "motion": "validation",
       "weight": 10
+    },
+    {
+      "dimension": "solution_conviction",
+      "motion": "education",
+      "weight": -10,
+      "note": "Belief only: someone who is sure what they need is not asking to be educated. The gap between this belief and their actual ability is handled by interactions."
+    },
+    {
+      "dimension": "solution_conviction",
+      "motion": "validation",
+      "weight": 10
+    },
+    {
+      "dimension": "build_confidence",
+      "motion": "differentiation",
+      "weight": 20,
+      "note": "Belief only: if they think they can build it, build-versus-buy is a live question whether or not they can. Weighted comparably to actual capability."
     }
   ]
 }

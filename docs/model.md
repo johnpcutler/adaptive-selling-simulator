@@ -17,8 +17,10 @@ Everything below is defined in JSON under [`/config`](../config) and evaluated b
 | Problem | Diagnostic accuracy | Misguided or inaccurate diagnosis | Accurate understanding of what's in the way |
 | Solution | Solution awareness | Unaware of available approaches | Extensive knowledge of the solution space |
 | Solution | Solution evaluation capability | Unable to assess alternatives | Highly capable of evaluating suitability and trade-offs |
+| Solution | **Conviction about the solution** *(belief)* | Open-minded, no solution in mind | Certain which solution they need |
 | Execution | Independent execution capability | Highly dependent on external help | Can solve the problem independently |
 | Execution | Implementation experience | Little firsthand experience | Extensive experience in comparable contexts |
+| Execution | **Confidence in building it themselves** *(belief)* | Doubts they could do it | Certain they can build it |
 
 Distinctions the model tries to respect:
 
@@ -26,7 +28,35 @@ Distinctions the model tries to respect:
 - **Awareness is not capability.** Knowing the options is not the same as being able to judge them.
 - **Pursuing an objective is not implementing a solution.**
 - **Experience may not transfer** to the current context.
-- **Confidence is not competence.** Confidence is a candidate for a future dimension.
+- **Confidence is not competence.** See below.
+
+### Belief versus reality
+
+Several dimensions describe what the buyer *believes*, and others describe what is *actually the case* (as the seller
+assesses it). The model gets interesting where the two diverge.
+
+| Stage | What the buyer believes | What's actually the case |
+|---|---|---|
+| Problem | Problem clarity (how firmly they hold a diagnosis) | Diagnostic accuracy |
+| Solution | Conviction about the solution | Solution awareness, solution evaluation capability |
+| Execution | Confidence in building it themselves | Independent execution capability, implementation experience |
+
+The gap, not the level of either side, drives the guidance. This is expressed with ordinary interactions ("high belief
+and low reality"), so no special mechanism is needed:
+
+- **Belief outruns reality** (overconfidence): reframing, validation and an honest conversation about cost. *Certain of a
+  solution they can't evaluate* and *confident they can build it, but capability is middling* are both interactions.
+- **Reality outruns belief** (underconfidence): the buyer is unlikely to act on a capability they don't believe they have.
+  For example, a capable team that doubts it could build the product is unlikely to treat building as a real option, so the
+  build-versus-buy interaction requires build confidence too, and a watch-out warns against overstating the difficulty.
+- **Both high** (capable *and* convinced): the strongest case for differentiation. The buyer's own team is the competitor.
+- **Both low**: education and discovery.
+
+Direct influences of the two belief dimensions are deliberately small or limited to one motion. They say what the belief
+means taken at face value; interactions correct for it where reality disagrees.
+
+A caution: "what's actually the case" is the *seller's assessment*, a hypothesis to test in discovery, not a fact. The tool
+should not be used to justify "the buyer is simply wrong".
 
 ## Selling motions
 
@@ -92,5 +122,6 @@ makes sense. Passing scenarios is necessary, not sufficient.
 
 - Weights, thresholds and rules are informed guesses.
 - A single buyer; no stakeholders, organizations or time.
-- No dimension for confidence yet, and experience is not split into general vs. context-specific.
+- Belief/reality pairs exist for the problem, solution and execution stages, but not yet for the objective stage ("is it the right objective?"). Experience is not yet split into general vs. context-specific.
+- Conviction and build confidence describe how strongly a belief is held, not how open the buyer is to being challenged. A strongly held wrong belief probably calls for a different posture, not just more reframing.
 - Scores saturate at 0 and 100, so very strong buyers lose some resolution at the extremes.

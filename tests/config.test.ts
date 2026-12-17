@@ -21,8 +21,9 @@ describe("configuration validation", () => {
     expect(validateConfig(defaultConfig)).toEqual([]);
   });
 
-  it("matches the initial release scope", () => {
-    expect(defaultConfig.dimensions).toHaveLength(8);
+  it("matches the expected shape of the default model", () => {
+    // v0.1 shipped eight dimensions; belief-versus-reality added solution_conviction and build_confidence.
+    expect(defaultConfig.dimensions).toHaveLength(10);
     expect(defaultConfig.categories).toHaveLength(4);
     expect(defaultConfig.motions).toHaveLength(5);
   });
@@ -79,7 +80,7 @@ describe("configuration validation", () => {
       }
       for (const m of s.expectedEmphasis) expect(motions.has(m), `${s.id}: unknown motion ${m}`).toBe(true);
     }
-    expect(scenarios.length).toBeGreaterThanOrEqual(7);
+    expect(scenarios.length).toBeGreaterThanOrEqual(10);
   });
 });
 
