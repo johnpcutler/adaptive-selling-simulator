@@ -8,7 +8,7 @@ import {
   type BuyerProfile,
   type ModelConfig,
 } from "@adaptive-selling/model-engine";
-import { Breakdown, Observations, ProfileControls, RadarChart, RankedMotions, SERIES_COLORS } from "@adaptive-selling/shared-ui";
+import { Breakdown, NextActionSummary, Observations, ProfileControls, RadarChart, RankedMotions, SERIES_COLORS } from "@adaptive-selling/shared-ui";
 import { defaultConfig } from "../../../config";
 import { scenarios } from "../../../scenarios";
 
@@ -28,7 +28,9 @@ export function App() {
   const applyScenario = (id: string) => {
     setScenarioId(id);
     const s = scenarios.find((x) => x.id === id);
-    if (s) setProfile({ ...defaultProfile(config), ...s.values });
+    if (s) {
+      setProfile({ ...defaultProfile(config), ...s.values });
+    }
   };
 
   const reset = () => {
@@ -60,6 +62,13 @@ export function App() {
 
   const activeScenario = scenarios.find((s) => s.id === scenarioId);
 
+  const radarSeries = [{
+    id: "buyer",
+    label: "Buyer",
+    color: SERIES_COLORS[0],
+    values: result.scores,
+  }];
+
   return (
     <>
       <header className="app-header">
@@ -71,8 +80,8 @@ export function App() {
           conversation.
         </p>
         <p>
-          The marketers who create sales collateral do the same thing, whether explicitly or ad hoc: they decide what a
-          particular buyer needs to hear and write for that.
+            The marketers who create sales collateral do the same thing, whether explicitly or ad hoc: they decide what a
+            particular buyer needs to hear and write for that.
         </p>
         <p>
           This tool is my attempt to capture what great sellers do and how they adapt. Buyers aren't simply more or less
@@ -111,8 +120,9 @@ export function App() {
         <div className="results-pane">
           <section className="panel" aria-label="Suggested selling profile">
             <h2>Suggested selling profile</h2>
-            <RadarChart motions={config.motions} series={[{ id: "buyer", label: "Buyer", color: SERIES_COLORS[0], values: result.scores }]} />
-            <RankedMotions config={config} scores={result.scores} ranking={ranking} />
+            <RadarChart motions={config.motions} series={radarSeries} />
+            <NextActionSummary config={config} result={result} ranking={ranking} />
+            <RankedMotions config={config} scores={result.scores} ranking={ranking} tacticEffects={result.tacticEffects} />
             <p className="muted" style={{ fontSize: "0.82rem", marginBottom: 0 }}>
               Scores are independent intensities from 0 to 100, not shares of a whole. Click a motion to see tactics for its current score.
             </p>
@@ -169,6 +179,10 @@ export function App() {
                 </li>
                 <li>
                   <strong>Confidence is not competence.</strong>
+                </li>
+                <li>
+                  <strong>Understanding is not commitment.</strong> A buyer can understand everything and still stall, because the
+                  decision feels risky, the group disagrees, or they don't trust what they've been told.
                 </li>
               </ul>
               <div className="toolbar">

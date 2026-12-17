@@ -3,7 +3,7 @@
     {
       "dimension": "objective_clarity",
       "motion": "discovery",
-      "weight": -25,
+      "weight": -20,
       "note": "A clear objective reduces foundational discovery."
     },
     {
@@ -14,8 +14,8 @@
     {
       "dimension": "relevant_experience",
       "motion": "education",
-      "weight": -25,
-      "note": "Experience reduces foundational education."
+      "weight": -10,
+      "note": "Experience reduces domain education only. Solution-space and evaluation education are independent."
     },
     {
       "dimension": "relevant_experience",
@@ -30,7 +30,7 @@
     {
       "dimension": "problem_clarity",
       "motion": "discovery",
-      "weight": -20,
+      "weight": -15,
       "note": "A clearly described problem reduces basic problem elicitation."
     },
     {
@@ -128,6 +128,245 @@
         }
       ],
       "note": "A sound objective reduces the need for reframing. Only applies when the buyer has stated an objective."
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "education",
+      "weight": 20,
+      "note": "A new kind of purchase means no established criteria and a need for information (Robinson, Faris & Wind)."
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "discovery",
+      "weight": 15
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "reframing",
+      "weight": -10,
+      "note": "With no precedent there is no settled view to challenge."
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "differentiation",
+      "weight": -15,
+      "note": "In a new task there is no incumbent to be better than; the competitor is doing nothing. In a routine rebuy, differentiation is how an alternative gets considered."
+    },
+    {
+      "dimension": "stakes",
+      "motion": "validation",
+      "weight": 20,
+      "note": "The higher the stakes, the more the buyer needs evidence it will work for them."
+    },
+    {
+      "dimension": "stakes",
+      "motion": "discovery",
+      "weight": 15,
+      "note": "High-stakes buyers expect the seller to understand their specific situation."
+    },
+    {
+      "dimension": "group_alignment",
+      "motion": "discovery",
+      "weight": -15,
+      "note": "An aligned group needs less help working out what they all want."
+    },
+    {
+      "dimension": "group_alignment",
+      "motion": "education",
+      "weight": -10,
+      "note": "A shared understanding does not need to be built."
+    },
+    {
+      "dimension": "group_alignment",
+      "motion": "differentiation",
+      "weight": 10,
+      "note": "Aligned groups are ready to choose between options."
+    },
+    {
+      "dimension": "decision_anxiety",
+      "motion": "validation",
+      "weight": 15,
+      "note": "A buyer afraid of choosing wrong needs the risk taken out: pilots, references, a clear recommendation."
+    },
+    {
+      "dimension": "decision_anxiety",
+      "motion": "reframing",
+      "weight": -5,
+      "note": "Making a stronger case against the status quo tends to backfire on a fearful buyer, but fear alone should not eliminate reframing when the buyer is objectively pursuing the wrong goal.",
+      "when": [
+        {
+          "dimension": "objective_soundness",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "dimension": "decision_anxiety",
+      "motion": "education",
+      "weight": -5,
+      "note": "Fear only suppresses education when the buyer already knows the landscape. Otherwise more information helps, not hurts.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "dimension": "decision_anxiety",
+      "motion": "differentiation",
+      "weight": -10,
+      "note": "More comparison adds choice, which feeds indecision."
+    },
+    {
+      "dimension": "information_trust",
+      "motion": "validation",
+      "weight": 0,
+      "note": "Trust changes how validation happens, not whether it is needed. The method is handled by interpretation rules and tactic effects."
+    },
+    {
+      "dimension": "information_trust",
+      "motion": "reframing",
+      "weight": 15,
+      "note": "A challenge only lands from someone the buyer trusts; credibility has to be earned first."
+    },
+    {
+      "dimension": "information_trust",
+      "motion": "differentiation",
+      "weight": 10,
+      "note": "Claims of superiority are discounted unless the buyer trusts the source."
+    },
+    {
+      "dimension": "group_alignment",
+      "motion": "alignment",
+      "weight": -40,
+      "note": "The less the group agrees, the more of the work is building agreement. Gartner (2025): consensus groups produce about 2.5× as many high-quality deals."
+    },
+    {
+      "dimension": "stakes",
+      "motion": "alignment",
+      "weight": 10,
+      "note": "Higher stakes bring in more people and more scrutiny."
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "alignment",
+      "weight": 10,
+      "note": "With a new kind of purchase there are no settled criteria to share."
+    },
+    {
+      "dimension": "decision_anxiety",
+      "motion": "derisking",
+      "weight": 30,
+      "note": "Fear of getting it wrong is the main reason deals end in no decision (Dixon & McKenna, JOLT)."
+    },
+    {
+      "dimension": "stakes",
+      "motion": "derisking",
+      "weight": 40,
+      "note": "The costlier an error, the more the buyer needs the risk reduced."
+    },
+    {
+      "dimension": "purchase_novelty",
+      "motion": "derisking",
+      "weight": 10,
+      "note": "Without precedent the buyer has no way to judge what could go wrong."
+    },
+    {
+      "dimension": "implementation_experience",
+      "motion": "derisking",
+      "weight": -10,
+      "note": "A buyer who has not done this before cannot judge the implementation risk."
+    },
+    {
+      "dimension": "decision_vendor",
+      "motion": "differentiation",
+      "weight": -50,
+      "note": "A settled vendor decision reduces the need for active differentiation.",
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      }
+    },
+    {
+      "dimension": "decision_fit",
+      "motion": "validation",
+      "weight": -40,
+      "note": "Established solution fit reduces the need for further validation.",
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      }
+    },
+    {
+      "dimension": "decision_fit",
+      "motion": "discovery",
+      "weight": -25,
+      "note": "Established fit reduces the need for further discovery.",
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      }
+    },
+    {
+      "dimension": "decision_fit",
+      "motion": "education",
+      "weight": -20,
+      "note": "Established fit reduces the need for further education.",
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      }
+    },
+    {
+      "dimension": "decision_vendor",
+      "motion": "education",
+      "weight": -15,
+      "note": "A settled vendor decision reduces broad educational needs.",
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      }
+    },
+    {
+      "dimension": "decision_build_vs_buy",
+      "motion": "differentiation",
+      "weight": -20,
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "above"
+      },
+      "note": "A settled build-vs-buy decision reduces the need for active differentiation."
+    },
+    {
+      "dimension": "decision_build_vs_buy",
+      "motion": "differentiation",
+      "weight": -40,
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "below"
+      },
+      "note": "If the buyer has decided to build internally, vendor differentiation is not needed."
+    },
+    {
+      "dimension": "decision_build_vs_buy",
+      "motion": "validation",
+      "weight": -30,
+      "curve": {
+        "type": "threshold",
+        "at": 50,
+        "direction": "below"
+      },
+      "note": "If the buyer has decided to build internally, solution validation is less needed."
     }
   ]
 }

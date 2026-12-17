@@ -117,6 +117,43 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .tactic { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--panel); border-radius: 8px; padding: 7px 10px; }
 .tactic p { margin: 3px 0 0; font-size: 0.86rem; line-height: 1.5; color: #3a4252; }
 .tactic-label { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+.tactic-tags { display: inline-block; margin-left: 8px; font-size: 0.72rem; color: var(--muted); font-style: italic; }
+.tactic-deferred { opacity: 0.7; border-left-color: #b89b3e; }
+.tactic-conditional { opacity: 0.7; border-left-color: #8b5fc7; border-left-style: dashed; }
+.tactic-marker { display: inline-block; margin-left: 8px; font-size: 0.68rem; font-weight: 600; padding: 1px 6px; border-radius: 4px; vertical-align: middle; }
+.tactic-marker-deferred { background: #fdf3d7; color: #8a6d20; }
+.tactic-marker-conditional { background: #ede5f7; color: #6b3fa0; }
+.tactic-condition-test { border-left-color: #3a8a6d; }
+.tactic-marker-test { background: #d7f5e8; color: #1e6b4a; }
+.tactic-on-request { opacity: 0.55; border-left-color: var(--muted); border-left-style: dotted; }
+.tactic-marker-on-request { background: #e8e8ea; color: #666; }
+
+/* Next-action summary */
+.next-action-summary { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; }
+.next-action-summary h2 { font-family: inherit; font-size: 0.95rem; font-weight: 700; margin: 0 0 12px; }
+.summary-section { margin-bottom: 14px; }
+.summary-section:last-child { margin-bottom: 0; }
+.summary-section h3 { font-family: inherit; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 0 0 6px; }
+.summary-section ul, .summary-section ol { margin: 0; padding-left: 18px; }
+.summary-section li { margin-bottom: 4px; font-size: 0.84rem; }
+.summary-score { font-size: 0.72rem; color: var(--muted); }
+.summary-motion { font-size: 0.72rem; color: var(--muted); }
+.summary-prereq { font-size: 0.84rem; margin: 0 0 6px; }
+.summary-deferred-note { font-size: 0.78rem; color: var(--muted); font-style: italic; margin: 4px 0 0; }
+.summary-condition-test { font-size: 0.72rem; color: #2d7d46; font-style: italic; }
+.summary-coverage { font-size: 0.72rem; color: var(--muted); margin: 0 0 6px; }
+
+/* Engagement posture badges */
+.posture-badge {
+  display: inline-block; font-size: 0.78rem; font-weight: 600; padding: 4px 10px;
+  border-radius: 12px; margin-bottom: 14px; letter-spacing: 0.02em;
+}
+.posture-explore { background: #e8f4fd; color: #1a6faa; }
+.posture-develop { background: #eef4e8; color: #3d7a1c; }
+.posture-evaluate { background: #f4ede8; color: #8a5a2e; }
+.posture-facilitate { background: #e8f4ec; color: #1a7a4a; }
+.posture-pause { background: #f4f0e8; color: #8a7a2e; }
+.posture-disengage { background: #f0eae8; color: #7a4a3a; }
 
 .observations { display: grid; gap: 14px; }
 .obs { border-left: 3px solid var(--line); padding: 2px 0 2px 14px; }
@@ -127,6 +164,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .obs-avoid { border-color: var(--neg); } .obs-avoid h3 { color: var(--neg); }
 .obs-assumption { border-color: var(--accent); } .obs-assumption h3 { color: var(--accent); }
 .obs-watchout { border-color: #c28a00; } .obs-watchout h3 { color: #a87400; }
+.obs-prerequisite { border-color: #7c5cbf; } .obs-prerequisite h3 { color: #6a4ba8; }
+.obs-signal { border-color: #0b8aa6; } .obs-signal h3 { color: #097a93; }
 .rule-id { margin-left: 8px; color: var(--muted); background: #f3f2ee; padding: 1px 5px; border-radius: 4px; }
 
 .breakdown-motion { border-top: 1px solid var(--line); padding: 6px 0; }
@@ -149,3 +188,51 @@ details.about ul { padding-left: 18px; }
 .notice { padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; margin: 8px 0; }
 .notice-error { background: #fdecea; color: #8a2a1c; white-space: pre-wrap; }
 .notice-ok { background: #e6f6ef; color: #146c4c; }
+
+/* --- Mode toggle --- */
+.mode-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.mode-btn { border: 0; background: #fff; padding: 5px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.mode-btn + .mode-btn { border-left: 1px solid var(--line); }
+.mode-btn.active { background: var(--accent); color: #fff; }
+.mode-btn:hover:not(.active) { background: #f3f2ee; }
+
+/* --- Range slider --- */
+.range-slider { position: relative; height: 24px; margin: 2px 0; }
+.range-slider-track {
+  position: absolute; top: 50%; transform: translateY(-50%); height: 4px;
+  background: var(--accent); border-radius: 2px; pointer-events: none; z-index: 1;
+}
+.range-slider-input {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  margin: 0; padding: 0;
+  -webkit-appearance: none; appearance: none;
+  pointer-events: none; background: transparent;
+}
+.range-slider-input::-webkit-slider-runnable-track { background: transparent; height: 4px; }
+.range-slider-input::-moz-range-track { background: transparent; height: 4px; }
+.range-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+  border: 2px solid #fff; box-shadow: 0 0 2px rgba(0,0,0,0.3);
+  pointer-events: auto; cursor: pointer; margin-top: -6px; position: relative; z-index: 3;
+}
+.range-slider-input::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--accent);
+  border: 2px solid #fff; box-shadow: 0 0 2px rgba(0,0,0,0.3);
+  pointer-events: auto; cursor: pointer;
+}
+.range-slider-low { z-index: 2; }
+.range-slider-high { z-index: 2; }
+/* When the low input is at the bottom of the track it cannot cross, but its thumb
+   may occlude the high thumb. Keep the base rail visible under both. */
+.range-slider::before {
+  content: ""; position: absolute; top: 50%; left: 0; right: 0;
+  height: 4px; transform: translateY(-50%); background: var(--line); border-radius: 2px;
+}
+
+/* --- Bounds in ranked list --- */
+.motion-row { grid-template-columns: 16px 1fr auto auto; }
+.motion-bounds {
+  font-family: var(--serif); font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.78rem; color: var(--muted); white-space: nowrap; margin-left: 2px;
+}

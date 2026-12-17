@@ -6,3 +6,4 @@ export * from "./io";
 export * from "./analysis";
 export * from "./edit";
 export * from "./buckets";
+export * from "./bounds";

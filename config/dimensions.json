@@ -24,6 +24,21 @@
       "id": "execution",
       "label": "Execution",
       "description": "The buyer's ability to actually make it happen."
+    },
+    {
+      "id": "situation",
+      "label": "Situation",
+      "description": "What kind of purchase this is."
+    },
+    {
+      "id": "decision",
+      "label": "Decision",
+      "description": "How the decision gets made, and how safe it feels."
+    },
+    {
+      "id": "decision_state",
+      "label": "Decision state",
+      "description": "Where the buyer currently stands on key decisions. These are interpreted categorically, not as continuous scores."
     }
   ],
   "dimensions": [
@@ -106,6 +121,82 @@
       "description": "Firsthand experience implementing solutions, as distinct from experience pursuing the objective.",
       "low": "Little firsthand implementation experience",
       "high": "Extensive experience implementing solutions in comparable contexts"
+    },
+    {
+      "id": "purchase_novelty",
+      "label": "Newness of the purchase",
+      "category": "situation",
+      "description": "How new this kind of purchase is to the buyer's organization: a first-time buy with no precedent, or a routine repurchase with settled criteria. Different from experience pursuing the objective; a seasoned team can still be buying this kind of thing for the first time.",
+      "low": "Routine repurchase, settled criteria",
+      "high": "First-time purchase, no precedent"
+    },
+    {
+      "id": "stakes",
+      "label": "Stakes and risk",
+      "category": "situation",
+      "description": "What it costs the buyer if this goes wrong, and how hard it is to undo: money, disruption, reputation.",
+      "low": "Low stakes, easy to reverse",
+      "high": "High stakes, hard to reverse"
+    },
+    {
+      "id": "group_alignment",
+      "label": "Buying group alignment",
+      "category": "decision",
+      "description": "How far the people involved in the decision agree on the goal and the way forward. Low alignment means conflicting priorities or people who can overrule the rest.",
+      "low": "Conflicting priorities, no shared view",
+      "high": "Aligned on the goal and the approach"
+    },
+    {
+      "id": "decision_anxiety",
+      "label": "Fear of getting it wrong",
+      "category": "decision",
+      "description": "How afraid the buyer is of making the wrong choice, and being blamed for it. This is a separate thing from the stakes: a buyer can be anxious about a small decision, or calm about a big one.",
+      "low": "Comfortable deciding",
+      "high": "Afraid of choosing wrong"
+    },
+    {
+      "id": "information_trust",
+      "label": "Trust in the seller's information",
+      "category": "decision",
+      "description": "How far the buyer believes what they are being told by the seller. Sellers start with a skepticism penalty; trust is earned through evidence the buyer can check.",
+      "low": "Skeptical of what the seller says",
+      "high": "Trusts the seller's information"
+    },
+    {
+      "id": "decision_build_vs_buy",
+      "label": "Build vs. buy",
+      "category": "decision_state",
+      "description": "Whether the buyer has decided to buy externally vs. build internally.",
+      "low": "Settled: build internally",
+      "high": "Settled: buy externally",
+      "default": 50
+    },
+    {
+      "id": "decision_vendor",
+      "label": "Vendor selection",
+      "category": "decision_state",
+      "description": "Whether the buyer has settled on a vendor.",
+      "low": "Unknown or not started",
+      "high": "Settled on a vendor",
+      "default": 50
+    },
+    {
+      "id": "decision_fit",
+      "label": "Solution fit",
+      "category": "decision_state",
+      "description": "Whether the buyer considers the solution a verified fit.",
+      "low": "Unverified",
+      "high": "Fit established",
+      "default": 50
+    },
+    {
+      "id": "selected_alternative",
+      "label": "Selected alternative",
+      "category": "decision",
+      "description": "Which alternative the buyer has selected, if any. Low values indicate our offering; high values indicate a competitor or internal build.",
+      "low": "Our offering selected",
+      "high": "Competitor or internal build selected",
+      "default": 50
     }
   ]
 }

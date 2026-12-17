@@ -1,4 +1,4 @@
-import type { Motion } from "@adaptive-selling/model-engine";
+import type { Motion, ScoreBounds } from "@adaptive-selling/model-engine";
 
 export interface RadarSeries {
   id: string;
@@ -7,6 +7,8 @@ export interface RadarSeries {
   /** motion id -> 0–100 */
   values: Record<string, number>;
   dashed?: boolean;
+  /** Optional score bounds for this series. Draws a shaded band between min and max. */
+  band?: ScoreBounds;
 }
 
 export const SERIES_COLORS = ["#2f5be7", "#e0572f", "#1f9d73", "#9b51e0", "#c28a00", "#0b8aa6"];
@@ -48,13 +50,18 @@ export function RadarChart({ motions, series, size = 420, showValues = true }: P
   const poly = (fn: (i: number) => number) =>
     motions.map((_, i) => point(i, fn(i)).map((x) => x.toFixed(2)).join(",")).join(" ");
 
+  const bandAriaLabel = (s: RadarSeries) => {
+    if (!s.band) return "";
+    return ` (range: ${motions.map((m) => `${m.label} ${Math.round(s.band!.min[m.id] ?? 0)}–${Math.round(s.band!.max[m.id] ?? 0)}`).join(", ")})`;
+  };
+
   return (
     <svg
       className="radar"
       viewBox={`${-MARGIN_X} 0 ${size + MARGIN_X * 2} ${size}`}
       role="img"
       aria-label={`Radar chart of selling motions: ${series
-        .map((s) => `${s.label}: ${motions.map((m) => `${m.label} ${Math.round(s.values[m.id] ?? 0)}`).join(", ")}`)
+        .map((s) => `${s.label}: ${motions.map((m) => `${m.label} ${Math.round(s.values[m.id] ?? 0)}`).join(", ")}${bandAriaLabel(s)}`)
         .join("; ")}`}
     >
       {RINGS.map((ring) => (
@@ -83,34 +90,75 @@ export function RadarChart({ motions, series, size = 420, showValues = true }: P
           {ring}
         </text>
       ))}
-      {series.map((s) => (
-        <g key={s.id}>
-          <polygon
-            points={poly((i) => s.values[motions[i].id] ?? 0)}
-            fill={s.color}
-            fillOpacity={s.dashed ? 0.04 : 0.18}
-            stroke={s.color}
-            strokeWidth={2}
-            strokeDasharray={s.dashed ? "6 4" : undefined}
-            strokeLinejoin="round"
-            className="radar-shape"
-          />
-          {motions.map((m, i) => {
-            const v = s.values[m.id] ?? 0;
-            const [x, y] = point(i, v);
-            return (
-              <g key={m.id}>
-                <circle cx={x} cy={y} r={3.5} fill={s.color} />
-                {showValues && series.length === 1 && (
-                  <text x={x} y={y - 9} textAnchor="middle" className="radar-value">
-                    {Math.round(v)}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-        </g>
-      ))}
+      {series.map((s) => {
+        const hasBand = !!s.band;
+        return (
+          <g key={s.id}>
+            {hasBand && (
+              <path
+                d={
+                  `M ${point(0, s.band!.max[motions[0].id] ?? 0).map((x) => x.toFixed(2)).join(",")} ` +
+                  motions.slice(1).map((m, i) => `L ${point(i + 1, s.band!.max[m.id] ?? 0).map((x) => x.toFixed(2)).join(",")}`).join(" ") +
+                  " Z " +
+                  `M ${point(0, s.band!.min[motions[0].id] ?? 0).map((x) => x.toFixed(2)).join(",")} ` +
+                  motions.slice(1).map((m, i) => `L ${point(i + 1, s.band!.min[m.id] ?? 0).map((x) => x.toFixed(2)).join(",")}`).join(" ") +
+                  " Z"
+                }
+                fill={s.color}
+                fillOpacity={0.12}
+                fillRule="evenodd"
+                className="radar-band"
+              />
+            )}
+            {hasBand && (
+              <>
+                <polygon
+                  points={poly((i) => s.band!.max[motions[i].id] ?? 0)}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth={1}
+                  strokeDasharray="4 3"
+                  strokeOpacity={0.5}
+                  strokeLinejoin="round"
+                />
+                <polygon
+                  points={poly((i) => s.band!.min[motions[i].id] ?? 0)}
+                  fill="none"
+                  stroke={s.color}
+                  strokeWidth={1}
+                  strokeDasharray="4 3"
+                  strokeOpacity={0.5}
+                  strokeLinejoin="round"
+                />
+              </>
+            )}
+            <polygon
+              points={poly((i) => s.values[motions[i].id] ?? 0)}
+              fill={s.color}
+              fillOpacity={hasBand ? 0.06 : s.dashed ? 0.04 : 0.18}
+              stroke={s.color}
+              strokeWidth={2}
+              strokeDasharray={s.dashed ? "6 4" : undefined}
+              strokeLinejoin="round"
+              className="radar-shape"
+            />
+            {motions.map((m, i) => {
+              const v = s.values[m.id] ?? 0;
+              const [x, y] = point(i, v);
+              return (
+                <g key={m.id}>
+                  <circle cx={x} cy={y} r={hasBand ? 3 : 3.5} fill={s.color} />
+                  {showValues && series.length === 1 && !hasBand && (
+                    <text x={x} y={y - 9} textAnchor="middle" className="radar-value">
+                      {Math.round(v)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 {
-  "maxPerKind": 2,
+  "maxPerKind": 4,
   "rules": [
     {
       "id": "emph_misguided_experience",
@@ -17,7 +17,12 @@
           "op": "lte",
           "value": 35
         }
-      ]
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "diagnostic"
+        ]
+      }
     },
     {
       "id": "emph_reframing",
@@ -30,7 +35,13 @@
           "op": "gte",
           "value": 60
         }
-      ]
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "objective",
+          "diagnostic"
+        ]
+      }
     },
     {
       "id": "emph_discovery_clear_objective",
@@ -48,7 +59,13 @@
           "op": "lte",
           "value": 35
         }
-      ]
+      ],
+      "group": "discovery_type",
+      "effects": {
+        "emphasizeTags": [
+          "problem_investigation"
+        ]
+      }
     },
     {
       "id": "emph_education_early",
@@ -66,7 +83,13 @@
           "op": "lte",
           "value": 40
         }
-      ]
+      ],
+      "group": "education_type",
+      "effects": {
+        "emphasizeTags": [
+          "solution_space"
+        ]
+      }
     },
     {
       "id": "emph_guided_validation",
@@ -84,13 +107,20 @@
           "op": "lte",
           "value": 35
         }
-      ]
+      ],
+      "group": "evaluation_capability_gap",
+      "effects": {
+        "emphasizeTags": [
+          "evaluation",
+          "operational_fit"
+        ]
+      }
     },
     {
       "id": "emph_build_vs_buy",
       "kind": "emphasize",
       "priority": 2.5,
-      "message": "You are competing with what this buyer could build themselves. Make the build-versus-buy comparison explicit and honest: cost of ownership, speed, and what their team would rather not own.",
+      "message": "Internal development may be an alternative. Investigate whether they are actively considering building before prescribing a build-versus-buy exercise.",
       "when": [
         {
           "dimension": "execution_capability",
@@ -102,7 +132,19 @@
           "op": "gte",
           "value": 55
         }
-      ]
+      ],
+      "group": "build_vs_buy",
+      "effects": {
+        "emphasizeTags": [
+          "diagnostic"
+        ],
+        "conditionalTags": [
+          "build_vs_buy"
+        ],
+        "conditionTestTags": [
+          "build_vs_buy_test"
+        ]
+      }
     },
     {
       "id": "emph_expert_validation",
@@ -119,14 +161,25 @@
           "motion": "validation",
           "op": "gte",
           "value": 50
+        },
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 74
         }
-      ]
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "technical",
+          "independent"
+        ]
+      }
     },
     {
       "id": "emph_context_discovery",
       "kind": "emphasize",
       "priority": 2.5,
-      "message": "Their experience comes from a different context. Find out which parts of what they know carry over and which do not.",
+      "message": "Their experience may come from a different context. Find out which parts of what they know carry over and which do not.",
       "when": [
         {
           "dimension": "relevant_experience",
@@ -138,7 +191,13 @@
           "op": "lte",
           "value": 35
         }
-      ]
+      ],
+      "group": "experience_context",
+      "effects": {
+        "emphasizeTags": [
+          "context_transfer"
+        ]
+      }
     },
     {
       "id": "avoid_generic_education",
@@ -234,14 +293,15 @@
       "id": "avoid_feature_comparison_builders",
       "kind": "avoid",
       "priority": 1.5,
-      "message": "Avoid a feature-by-feature comparison with competitors. For a capable builder, the real alternative is their own roadmap.",
+      "message": "A capable builder may be considering internal development. Feature-by-feature competitor comparisons may miss the alternative they are actually weighing.",
       "when": [
         {
           "dimension": "execution_capability",
           "op": "gte",
           "value": 70
         }
-      ]
+      ],
+      "group": "build_vs_buy"
     },
     {
       "id": "assume_diagnosis",
@@ -265,7 +325,7 @@
       "id": "assume_context_transfer",
       "kind": "assumption",
       "priority": 2.5,
-      "message": "Test whether lessons from their previous experience hold in this organization, with this team, at this scale.",
+      "message": "Their relevant experience may come from a different context. Investigate which of their previous experiences are transferable before assuming they apply.",
       "when": [
         {
           "dimension": "relevant_experience",
@@ -277,7 +337,8 @@
           "op": "lte",
           "value": 40
         }
-      ]
+      ],
+      "group": "experience_context"
     },
     {
       "id": "assume_objective_right",
@@ -474,7 +535,7 @@
       "id": "assume_conviction_source",
       "kind": "assumption",
       "priority": 2.5,
-      "message": "Find out where their certainty about the solution came from: a past experience, a vendor, an analyst, a peer. Then check whether that source applies to this problem.",
+      "message": "Establish what their conviction concerns: a category, an approach, an implementation, or a specific vendor. High conviction can mean different things.",
       "when": [
         {
           "dimension": "solution_conviction",
@@ -504,7 +565,13 @@
           "op": "lte",
           "value": 40
         }
-      ]
+      ],
+      "group": "objective_soundness",
+      "effects": {
+        "emphasizeTags": [
+          "objective"
+        ]
+      }
     },
     {
       "id": "avoid_solutioning_to_stated_goal",
@@ -522,7 +589,8 @@
           "op": "lte",
           "value": 40
         }
-      ]
+      ],
+      "group": "objective_soundness"
     },
     {
       "id": "assume_objective_origin",
@@ -540,7 +608,1239 @@
           "op": "lte",
           "value": 45
         }
+      ],
+      "group": "objective_soundness"
+    },
+    {
+      "id": "emph_take_risk_off_table",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "The obstacle may be fear of choosing wrong, not disagreement about the problem. Take risk out: make a clear recommendation, narrow the options, and offer a way to start small or to reverse the decision.",
+      "when": [
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 65
+        }
+      ],
+      "group": "derisking_approach",
+      "effects": {
+        "requireTags": [
+          "personal_risk",
+          "commitment_design"
+        ],
+        "emphasizeTags": [
+          "decision_simplification"
+        ]
+      }
+    },
+    {
+      "id": "avoid_pressure_on_afraid_buyer",
+      "kind": "avoid",
+      "priority": 2.5,
+      "message": "Don't escalate the case against the status quo or add urgency. With a buyer who is afraid of getting it wrong, that tends to backfire.",
+      "when": [
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 65
+        }
+      ]
+    },
+    {
+      "id": "emph_build_group_consensus",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Tailor to the buying group as a whole rather than to each person. Find who can build agreement internally and help them reach a shared view before pushing for a decision.",
+      "when": [
+        {
+          "dimension": "group_alignment",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "shared_objective",
+          "shared_diagnosis"
+        ],
+        "requireTags": [
+          "shared_objective"
+        ]
+      }
+    },
+    {
+      "id": "watch_individual_tailoring",
+      "kind": "watchout",
+      "priority": 2,
+      "message": "Messages tailored to one person's priorities can deepen disagreement in the group. Check what you say to one stakeholder still works when the others hear it.",
+      "when": [
+        {
+          "dimension": "group_alignment",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "assume_who_shapes_decision",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "Find out who actually shapes the decision, and whether they see the problem the way your contact does.",
+      "when": [
+        {
+          "dimension": "group_alignment",
+          "op": "lte",
+          "value": 40
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "emph_verifiable_evidence",
+      "kind": "emphasize",
+      "priority": 3.5,
+      "message": "Determine what evidence they consider credible. Lead with evidence they can check themselves. Their skepticism may be entirely appropriate.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "group": "trust_verification",
+      "effects": {
+        "emphasizeTags": [
+          "independent"
+        ]
+      }
+    },
+    {
+      "id": "avoid_sweeping_claims",
+      "kind": "avoid",
+      "priority": 1.5,
+      "message": "Avoid sweeping claims about being better. A skeptical buyer discounts them, and the doubt deepens.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "lte",
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "emph_define_criteria",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "This is a new kind of purchase for them, so they may have no settled criteria. Help them define what a good solution looks like before they compare vendors.",
+      "when": [
+        {
+          "dimension": "purchase_novelty",
+          "op": "gte",
+          "value": 70
+        }
+      ]
+    },
+    {
+      "id": "emph_reason_to_switch",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "They have experience with this type of purchase. Check their existing arrangements and whether they have a reason to change.",
+      "when": [
+        {
+          "dimension": "purchase_novelty",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 74
+        },
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "gte",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "id": "emph_trust_at_high_stakes",
+      "kind": "emphasize",
+      "priority": 1.5,
+      "message": "At high stakes, trust and demonstrated fit count for more than feature detail. Get to a real conversation about their situation and show you understand it.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 75
+        }
+      ]
+    },
+    {
+      "id": "avoid_heavy_process_low_stakes",
+      "kind": "avoid",
+      "priority": 1.5,
+      "message": "Avoid a heavy process for a low-stakes purchase that is easy to reverse. Make it easy to try or buy.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "lte",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "id": "emph_objective_safeguards",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "High objective risk warrants implementation, commercial and operational safeguards regardless of how comfortable the buyer is with the decision.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "group": "derisking_approach",
+      "effects": {
+        "emphasizeTags": [
+          "objective_risk",
+          "commitment_design"
+        ],
+        "requireTags": [
+          "objective_risk"
+        ]
+      }
+    },
+    {
+      "id": "emph_seller_responsibility_trust",
+      "kind": "emphasize",
+      "priority": 3,
+      "message": "The buyer trusts what you say but cannot independently verify it. The responsibility for ensuring fit is yours. Help them develop ways to evaluate independently.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "group": "trust_verification",
+      "effects": {
+        "emphasizeTags": [
+          "operational_fit",
+          "outcome"
+        ],
+        "requireTags": [
+          "operational_fit"
+        ]
+      }
+    },
+    {
+      "id": "avoid_manufacturing_work",
+      "kind": "avoid",
+      "priority": 2,
+      "message": "Don't manufacture work. This buyer may need very little from you. Answer their questions, provide evidence and get out of the way.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 85
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "gte",
+          "value": 85
+        },
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "id": "hypothesis_already_differentiated",
+      "kind": "assumption",
+      "priority": 1.5,
+      "message": "The buyer may have already compared alternatives. Find out before prescribing a competitive analysis.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "gte",
+          "value": 85
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 85
+        }
+      ]
+    },
+    {
+      "id": "hypothesis_mandate_not_conviction",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "Investigate the source of their conviction. It may be an imposed mandate, an organizational assumption, or a genuinely held view.",
+      "when": [
+        {
+          "dimension": "solution_conviction",
+          "op": "gte",
+          "value": 80
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 45
+        }
+      ]
+    },
+    {
+      "id": "watch_easy_sale_poor_fit",
+      "kind": "watchout",
+      "priority": 2.5,
+      "message": "An easy sale is not necessarily a good sale. High trust and low evaluation capability increase the chance of a poor-fit purchase.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "emph_investigate_prior_failure",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Investigate precisely why previous implementations failed before proposing anything new. The conditions that caused failure may still exist.",
+      "when": [
+        {
+          "dimension": "implementation_experience",
+          "op": "gte",
+          "value": 80
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 70
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "prior_attempt"
+        ],
+        "requireTags": [
+          "prior_attempt"
+        ]
+      }
+    },
+    {
+      "id": "emph_evaluation_criteria",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "Help them develop evaluation criteria and the ability to apply them independently, rather than just supplying more evidence.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "group": "evaluation_capability_gap",
+      "effects": {
+        "emphasizeTags": [
+          "evaluation"
+        ],
+        "requireTags": [
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "prereq_shared_criteria",
+      "kind": "prerequisite",
+      "priority": 2,
+      "message": "Establish shared success criteria before proposing a pilot or proof of concept.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 45
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "effects": {
+        "deferTags": [
+          "technical"
+        ]
+      }
+    },
+    {
+      "id": "prereq_trust_before_reframing",
+      "kind": "prerequisite",
+      "priority": 2.5,
+      "message": "Build enough credibility for a challenge to land. Demonstrate understanding of their view first.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "lte",
+          "value": 40
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "effects": {
+        "deferTags": [
+          "diagnostic",
+          "objective"
+        ]
+      }
+    },
+    {
+      "id": "prereq_diagnosis_before_solution",
+      "kind": "prerequisite",
+      "priority": 2,
+      "message": "Confirm the diagnosis before discussing solutions. A good solution to the wrong problem is still the wrong solution.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "effects": {
+        "deferTags": [
+          "operational_fit",
+          "technical"
+        ]
+      }
+    },
+    {
+      "id": "signal_buyer_articulates_tradeoffs",
+      "kind": "signal",
+      "priority": 1.5,
+      "message": "The buyer can make more meaningful distinctions between approaches and ask better questions. The seller has also learned what matters most to the buyer.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "signal_buyer_questions_own_diagnosis",
+      "kind": "signal",
+      "priority": 2,
+      "message": "Competing interpretations have been meaningfully investigated, and beliefs have been updated where warranted — on both sides.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "signal_group_agrees_on_problem",
+      "kind": "signal",
+      "priority": 2,
+      "message": "Stakeholders have sufficient shared understanding and agreement to make a coordinated decision, even if they retain different perspectives.",
+      "when": [
+        {
+          "dimension": "group_alignment",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "emph_objective_risk_reduction",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "De-risking here means objective safeguards: implementation controls, rollback plans and contractual protections. Not decision reassurance.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "group": "derisking_type",
+      "effects": {
+        "emphasizeTags": [
+          "objective_risk",
+          "commitment_design"
+        ],
+        "deprioritizeTags": [
+          "personal_risk",
+          "decision_simplification"
+        ]
+      }
+    },
+    {
+      "id": "emph_personal_risk_reduction",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "De-risking here means personal risk reduction: help the decision-maker build a defensible rationale and reduce their personal exposure.",
+      "when": [
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "stakes",
+          "op": "lte",
+          "value": 50
+        }
+      ],
+      "group": "derisking_type",
+      "effects": {
+        "requireTags": [
+          "personal_risk"
+        ],
+        "emphasizeTags": [
+          "decision_simplification"
+        ]
+      }
+    },
+    {
+      "id": "emph_uncertainty_reduction",
+      "kind": "emphasize",
+      "priority": 1.5,
+      "message": "De-risking here means reducing uncertainty: run an experiment that addresses a specific unknown, rather than adding generic safeguards.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 40
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "group": "derisking_type",
+      "effects": {
+        "emphasizeTags": [
+          "uncertainty_reduction"
+        ],
+        "deprioritizeTags": [
+          "decision_simplification"
+        ]
+      }
+    },
+    {
+      "id": "emph_risk_awareness",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "This buyer may underestimate their exposure. Surface failure modes and hidden dependencies before they commit.",
+      "when": [
+        {
+          "dimension": "decision_anxiety",
+          "op": "lte",
+          "value": 25
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "implementation_experience",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "group": "derisking_type",
+      "effects": {
+        "emphasizeTags": [
+          "risk_awareness",
+          "objective_risk"
+        ],
+        "requireTags": [
+          "risk_awareness"
+        ]
+      }
+    },
+    {
+      "id": "emph_solution_space_education",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "Education here means solution-space exploration: what approaches exist, how they differ, and what trade-offs they involve. Not domain education.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "group": "education_type",
+      "effects": {
+        "emphasizeTags": [
+          "solution_space"
+        ],
+        "requireTags": [
+          "solution_space"
+        ]
+      }
+    },
+    {
+      "id": "emph_evaluation_education",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "Education here means evaluation capability: help them develop criteria and the ability to judge alternatives independently.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 55
+        }
+      ],
+      "group": "education_type",
+      "effects": {
+        "emphasizeTags": [
+          "evaluation"
+        ],
+        "requireTags": [
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "emph_implementation_education",
+      "kind": "emphasize",
+      "priority": 1.5,
+      "message": "Education here means implementation insight: what successful deployment involves, what typically goes wrong, and what organizational readiness looks like.",
+      "when": [
+        {
+          "dimension": "implementation_experience",
+          "op": "lte",
+          "value": 25
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "group": "education_type",
+      "effects": {
+        "emphasizeTags": [
+          "implementation"
+        ],
+        "requireTags": [
+          "implementation"
+        ]
+      }
+    },
+    {
+      "id": "emph_buying_process_education",
+      "kind": "emphasize",
+      "priority": 1.5,
+      "message": "This is a new kind of purchase for them. Help them understand how to buy, how to evaluate vendors, and what a successful commercial relationship looks like.",
+      "when": [
+        {
+          "dimension": "purchase_novelty",
+          "op": "gte",
+          "value": 80
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "lte",
+          "value": 50
+        }
+      ],
+      "group": "education_type",
+      "effects": {
+        "emphasizeTags": [
+          "buying_process"
+        ],
+        "requireTags": [
+          "buying_process"
+        ]
+      }
+    },
+    {
+      "id": "emph_context_transfer_discovery",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "Discovery here means context transfer: the seller needs to understand the buyer's specific situation, constraints and history. The buyer may not need help diagnosing the problem.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 65
+        }
+      ],
+      "group": "discovery_type",
+      "effects": {
+        "emphasizeTags": [
+          "context_transfer"
+        ],
+        "requireTags": [
+          "context_transfer"
+        ]
+      }
+    },
+    {
+      "id": "emph_prior_attempt_discovery",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Discovery here means investigating previous attempts: what was tried, what happened, what the buyer concluded, and whether those conclusions still hold.",
+      "when": [
+        {
+          "dimension": "implementation_experience",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 65
+        }
+      ],
+      "group": "discovery_type",
+      "effects": {
+        "emphasizeTags": [
+          "prior_attempt"
+        ],
+        "requireTags": [
+          "prior_attempt"
+        ]
+      }
+    },
+    {
+      "id": "emph_action_vs_inaction",
+      "kind": "emphasize",
+      "priority": 1.5,
+      "message": "The comparison that matters may be doing something versus doing nothing, not vendor A versus vendor B.",
+      "when": [
+        {
+          "dimension": "solution_conviction",
+          "op": "lte",
+          "value": 30
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "action_vs_inaction"
+        ],
+        "requireTags": [
+          "action_vs_inaction"
+        ]
+      }
+    },
+    {
+      "id": "signal_discovery_shared_understanding",
+      "kind": "signal",
+      "priority": 1.5,
+      "message": "Both parties can describe what they have learned, including where their previous understanding was incomplete.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "signal_validation_uncertainties_resolved",
+      "kind": "signal",
+      "priority": 1.5,
+      "message": "Specific uncertainties about solution fit have been resolved, or the limitations of the solution have been established.",
+      "when": [
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 45
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "signal_derisking_risks_understood",
+      "kind": "signal",
+      "priority": 1.5,
+      "message": "The material risks are understood, mitigated, accepted, or explicitly judged too great to proceed.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "emph_independent_eval_trusting",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "This buyer trusts you but cannot evaluate independently. Encourage them to seek verification they can assess on their own terms.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": {
+        "requireTags": [
+          "independent"
+        ]
+      }
+    },
+    {
+      "id": "settled_build_internally",
+      "kind": "avoid",
+      "priority": 4,
+      "message": "The buyer has decided to build internally. Do not reopen the build-versus-buy question unless new information warrants it.",
+      "when": [
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "lte",
+          "value": 15
+        }
+      ],
+      "effects": {
+        "excludeTags": [
+          "build_vs_buy",
+          "vendor_comparison",
+          "transaction",
+          "operational_fit",
+          "technical",
+          "outcome",
+          "diagnostic",
+          "objective",
+          "credibility",
+          "constraint",
+          "decision_simplification",
+          "commitment_design",
+          "decision_discovery",
+          "context_transfer",
+          "problem_investigation",
+          "prior_attempt",
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "settled_buy_externally",
+      "kind": "avoid",
+      "priority": 4,
+      "message": "The buyer has decided to buy externally. Focus on vendor selection and fit rather than the build-versus-buy question.",
+      "when": [
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "gte",
+          "value": 85
+        }
+      ],
+      "effects": {
+        "excludeTags": [
+          "build_vs_buy"
+        ]
+      }
+    },
+    {
+      "id": "settled_vendor",
+      "kind": "avoid",
+      "priority": 4,
+      "message": "The buyer has largely settled on a vendor. Do not reopen vendor comparisons unless specific concerns remain.",
+      "when": [
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 85
+        }
+      ],
+      "effects": {
+        "excludeTags": [
+          "vendor_comparison"
+        ]
+      }
+    },
+    {
+      "id": "fit_established",
+      "kind": "signal",
+      "priority": 4,
+      "message": "Solution fit is considered established. Facilitate the transaction without reopening settled questions.",
+      "when": [
+        {
+          "dimension": "decision_fit",
+          "op": "gte",
+          "value": 85
+        }
+      ],
+      "effects": {
+        "excludeTags": [
+          "operational_fit",
+          "technical"
+        ]
+      }
+    },
+    {
+      "id": "emph_facilitate_transaction",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "Key decisions are largely settled. The most useful contribution is facilitating a smooth transaction and answering remaining specific questions.",
+      "when": [
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 50
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "meta",
+          "minimal"
+        ],
+        "excludeTags": [
+          "vendor_comparison",
+          "build_vs_buy"
+        ],
+        "availableOnRequestTags": [
+          "diagnostic",
+          "objective"
+        ],
+        "requireTags": [
+          "transaction"
+        ]
+      }
+    },
+    {
+      "id": "emph_remaining_questions",
+      "kind": "emphasize",
+      "priority": 2,
+      "message": "The buyer has specific remaining questions about fit. Address those directly without reopening broader topics.",
+      "when": [
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "lte",
+          "value": 60
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "gte",
+          "value": 25
+        },
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 74
+        }
+      ]
+    },
+    {
+      "id": "open_build_vs_buy",
+      "kind": "assumption",
+      "priority": 2,
+      "message": "The build-versus-buy decision is actively open. Understand what factors would settle it before prescribing an answer.",
+      "when": [
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "gte",
+          "value": 25
+        },
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "lte",
+          "value": 75
+        },
+        {
+          "dimension": "execution_capability",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "build_vs_buy"
+        ]
+      }
+    },
+    {
+      "id": "prereq_sound_objective",
+      "kind": "prerequisite",
+      "priority": 3,
+      "message": "The objective itself may need revisiting. Avoid optimizing solutions against an objective that hasn't been validated.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 50
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 30
+        }
+      ],
+      "effects": {
+        "deferTags": [
+          "vendor_comparison",
+          "operational_fit",
+          "technical"
+        ]
+      }
+    },
+    {
+      "id": "emph_minimal_selling",
+      "kind": "emphasize",
+      "priority": 3,
+      "message": "This buyer may need very little selling. Answer their questions, confirm remaining details, and facilitate the transaction.",
+      "when": [
+        {
+          "dimension": "solution_awareness",
+          "op": "gte",
+          "value": 80
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "effects": {
+        "emphasizeTags": [
+          "meta",
+          "minimal"
+        ],
+        "deprioritizeTags": [
+          "diagnostic",
+          "objective"
+        ]
+      }
+    },
+    {
+      "id": "settled_on_competitor",
+      "kind": "avoid",
+      "priority": 4,
+      "message": "The buyer has settled on another vendor. Unless meaningful new evidence warrants revisiting this, respect the decision.",
+      "when": [
+        {
+          "dimension": "selected_alternative",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 70
+        }
+      ],
+      "effects": {
+        "excludeTags": [
+          "transaction",
+          "vendor_comparison",
+          "operational_fit",
+          "technical",
+          "outcome",
+          "diagnostic",
+          "objective",
+          "credibility",
+          "constraint",
+          "decision_simplification",
+          "commitment_design",
+          "decision_discovery",
+          "context_transfer",
+          "problem_investigation",
+          "prior_attempt",
+          "evaluation"
+        ]
+      }
+    },
+    {
+      "id": "signal_disengage",
+      "kind": "signal",
+      "priority": 4,
+      "message": "The buyer may not need or want further selling engagement. Consider whether continuing adds value.",
+      "when": [
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "lte",
+          "value": 20
+        }
+      ],
+      "effects": {}
+    },
+    {
+      "id": "settled_on_our_product",
+      "kind": "signal",
+      "priority": 4,
+      "message": "The buyer has selected our offering. Focus on facilitating the transaction and resolving any remaining concerns.",
+      "when": [
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 25
+        },
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "gte",
+          "value": 50
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "gte",
+          "value": 45
+        }
+      ],
+      "effects": {
+        "requireTags": [
+          "transaction"
+        ],
+        "emphasizeTags": [
+          "meta",
+          "minimal"
+        ]
+      }
+    },
+    {
+      "id": "selected_us_not_ready",
+      "kind": "signal",
+      "priority": 3,
+      "message": "The buyer has indicated a preference for our offering, but material questions about fit or objective soundness remain unresolved before facilitating a transaction.",
+      "when": [
+        {
+          "dimension": "selected_alternative",
+          "op": "lte",
+          "value": 25
+        },
+        {
+          "dimension": "decision_vendor",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "decision_fit",
+          "op": "lte",
+          "value": 49
+        }
       ]
     }
-  ]
+  ],
+  "maxPerRequiredTag": 2
 }

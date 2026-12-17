@@ -104,10 +104,9 @@ export function validateConfig(input: unknown): string[] {
       if (!isStr(t.description)) errors.push(`${where} needs a "description".`);
       if (
         !Array.isArray(t.buckets) ||
-        t.buckets.length === 0 ||
         t.buckets.some((b) => !Number.isInteger(b) || b < 0 || b >= SCORE_BUCKETS)
       )
-        errors.push(`${where} buckets must be a non-empty list of whole numbers from 0 to ${SCORE_BUCKETS - 1}.`);
+        errors.push(`${where} buckets must be a list of whole numbers from 0 to ${SCORE_BUCKETS - 1} (empty = require-only).`);
     });
     for (const d of dupes(m.tactics.map((x) => x?.id))) errors.push(`Duplicate tactic id "${d}" in motion "${m.id}".`);
   });
@@ -120,8 +119,9 @@ export function validateConfig(input: unknown): string[] {
     if (!isNum(inf.weight)) errors.push(`${where} weight must be a number.`);
     if (inf.curve && !curveRegistry[inf.curve.type]) errors.push(`${where} uses unknown curve "${inf.curve.type}".`);
     if (inf.when !== undefined) checkConditions(where, inf.when, false);
-    const key = `${inf.dimension}→${inf.motion}`;
-    if (pairs.has(key)) errors.push(`Duplicate influence for ${key}.`);
+    const curveKey = inf.curve ? `${inf.curve.type}:${inf.curve.direction ?? ""}:${inf.curve.at ?? ""}` : "linear";
+    const key = `${inf.dimension}→${inf.motion}[${curveKey}]`;
+    if (pairs.has(key)) errors.push(`Duplicate influence for ${inf.dimension}→${inf.motion}.`);
     pairs.add(key);
   });
 
@@ -138,7 +138,7 @@ export function validateConfig(input: unknown): string[] {
   });
   for (const d of dupes(config.interactions.map((x) => x?.id))) errors.push(`Duplicate interaction id "${d}".`);
 
-  const kinds = ["emphasize", "avoid", "assumption", "watchout"];
+  const kinds = ["emphasize", "avoid", "assumption", "watchout", "prerequisite", "signal"];
   config.interpretations.rules.forEach((r, i) => {
     const where = `interpretations.rules[${i}] ("${r.id}")`;
     if (!isStr(r.id)) errors.push(`interpretations.rules[${i}] needs an "id".`);

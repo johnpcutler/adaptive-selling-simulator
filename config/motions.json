@@ -3,16 +3,20 @@
     {
       "id": "education",
       "label": "Education",
-      "purpose": "Expand the buyer's understanding of what's possible.",
+      "purpose": "Expand the buyer's understanding of what's possible. The buyer should end up with a richer and more accurate understanding of what is possible.",
       "baseline": 40,
       "tactics": [
         {
           "id": "don_t_teach",
-          "label": "Don't teach",
-          "description": "They already know the space. Skip the overview; explaining here reads as condescending.",
+          "label": "Don't repeat what they know",
+          "description": "Don't repeat what the buyer already understands. Offer new information where relevant.",
           "buckets": [
             0
-          ]
+          ],
+          "tags": [
+            "meta"
+          ],
+          "guidance": true
         },
         {
           "id": "answer_on_request",
@@ -21,7 +25,12 @@
           "buckets": [
             0,
             1
-          ]
+          ],
+          "tags": [
+            "meta",
+            "minimal"
+          ],
+          "guidance": true
         },
         {
           "id": "short_note_for_a_specific_gap",
@@ -29,6 +38,9 @@
           "description": "Send a one-pager or link covering the one thing they asked about.",
           "buckets": [
             1
+          ],
+          "tags": [
+            "solution_space"
           ]
         },
         {
@@ -38,6 +50,9 @@
           "buckets": [
             1,
             2
+          ],
+          "tags": [
+            "solution_space"
           ]
         },
         {
@@ -48,6 +63,10 @@
             2,
             3,
             4
+          ],
+          "tags": [
+            "outcome",
+            "domain"
           ]
         },
         {
@@ -57,6 +76,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "solution_space"
           ]
         },
         {
@@ -66,6 +88,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "evaluation"
           ]
         },
         {
@@ -75,6 +100,10 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "implementation",
+            "evaluation"
           ]
         },
         {
@@ -83,6 +112,10 @@
           "description": "Lay out a staged journey from where they are today, so the end state feels reachable.",
           "buckets": [
             4
+          ],
+          "tags": [
+            "implementation",
+            "buying_process"
           ]
         }
       ]
@@ -90,16 +123,20 @@
     {
       "id": "discovery",
       "label": "Discovery & diagnosis",
-      "purpose": "Jointly understand the objective, context, and obstacles.",
+      "purpose": "Jointly understand the objective, context, and obstacles. The buyer and seller should end up with a more accurate, shared understanding of the situation.",
       "baseline": 40,
       "tactics": [
         {
           "id": "confirm_don_t_probe",
-          "label": "Confirm, don't probe",
-          "description": "Objective and problem are already clear. Check your understanding in a couple of questions and move on.",
+          "label": "Skip redundant discovery",
+          "description": "Skip redundant discovery, but identify gaps in the shared understanding between you and the buyer.",
           "buckets": [
             0
-          ]
+          ],
+          "tags": [
+            "meta"
+          ],
+          "guidance": true
         },
         {
           "id": "ask_who_decides_and_what_constrains_them",
@@ -108,6 +145,9 @@
           "buckets": [
             0,
             1
+          ],
+          "tags": [
+            "decision_discovery"
           ]
         },
         {
@@ -118,6 +158,10 @@
             1,
             2,
             3
+          ],
+          "tags": [
+            "outcome",
+            "evaluation"
           ]
         },
         {
@@ -127,6 +171,10 @@
           "buckets": [
             2,
             3
+          ],
+          "tags": [
+            "context_transfer",
+            "problem_investigation"
           ]
         },
         {
@@ -136,6 +184,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "problem_investigation"
           ]
         },
         {
@@ -145,6 +196,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "decision_discovery"
           ]
         },
         {
@@ -154,6 +208,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "prior_attempt"
           ]
         },
         {
@@ -162,6 +219,10 @@
           "description": "Co-investigate the objective and the problem before proposing anything.",
           "buckets": [
             4
+          ],
+          "tags": [
+            "context_transfer",
+            "problem_investigation"
           ]
         }
       ]
@@ -169,7 +230,7 @@
     {
       "id": "reframing",
       "label": "Reframing",
-      "purpose": "Challenge or expand the buyer's existing understanding.",
+      "purpose": "Challenge or expand the buyer's existing understanding. The buyer should consider a materially different interpretation of their situation.",
       "baseline": 25,
       "tactics": [
         {
@@ -178,6 +239,9 @@
           "description": "Their understanding is sound. Accept how they see it and build from there.",
           "buckets": [
             0
+          ],
+          "tags": [
+            "diagnostic"
           ]
         },
         {
@@ -187,6 +251,10 @@
           "buckets": [
             1,
             2
+          ],
+          "tags": [
+            "diagnostic",
+            "objective"
           ]
         },
         {
@@ -196,6 +264,9 @@
           "buckets": [
             2,
             3
+          ],
+          "tags": [
+            "diagnostic"
           ]
         },
         {
@@ -205,24 +276,34 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "credibility"
           ]
         },
         {
           "id": "lead_with_an_insight",
-          "label": "Lead with an insight",
-          "description": "Open with an evidence-backed insight that contradicts part of their diagnosis.",
+          "label": "Introduce evidence-backed insight",
+          "description": "Introduce a relevant, evidence-backed insight when the buyer is receptive. Don't lead with it cold.",
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "diagnostic",
+            "objective"
           ]
         },
         {
           "id": "quantify_the_cost_of_the_status_quo",
-          "label": "Quantify the cost of the status quo",
-          "description": "Put a number on what the current approach is quietly costing.",
+          "label": "Jointly explore cost of action and inaction",
+          "description": "Jointly explore the cost of action and inaction without manufacturing urgency.",
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "constraint"
           ]
         },
         {
@@ -232,6 +313,10 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "diagnostic",
+            "objective"
           ]
         },
         {
@@ -240,6 +325,9 @@
           "description": "Test whether the stated objective is the right one, or a proxy for something else. Expect pushback.",
           "buckets": [
             4
+          ],
+          "tags": [
+            "objective"
           ]
         }
       ]
@@ -247,7 +335,7 @@
     {
       "id": "validation",
       "label": "Solution validation",
-      "purpose": "Establish whether a solution will work in the buyer's particular context.",
+      "purpose": "Establish whether a solution will work in the buyer's particular context. Important uncertainties about solution fit should be resolved.",
       "baseline": 40,
       "tactics": [
         {
@@ -256,7 +344,11 @@
           "description": "Nothing to validate yet, or they'll test it themselves. Give them what they need and leave it there.",
           "buckets": [
             0
-          ]
+          ],
+          "tags": [
+            "meta"
+          ],
+          "guidance": true
         },
         {
           "id": "offer_case_studies_and_references",
@@ -264,6 +356,9 @@
           "description": "Make case studies and reference customers available if they ask.",
           "buckets": [
             1
+          ],
+          "tags": [
+            "outcome"
           ]
         },
         {
@@ -274,6 +369,10 @@
             1,
             2,
             3
+          ],
+          "tags": [
+            "operational_fit",
+            "outcome"
           ]
         },
         {
@@ -283,6 +382,10 @@
           "buckets": [
             2,
             3
+          ],
+          "tags": [
+            "operational_fit",
+            "technical"
           ]
         },
         {
@@ -292,15 +395,22 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "outcome"
           ]
         },
         {
           "id": "scoped_pilot",
-          "label": "Scoped pilot",
-          "description": "Run it on a small, real slice of their work so they see it work in their context.",
+          "label": "Identify what a pilot would resolve",
+          "description": "Identify the uncertainty that a pilot would resolve before proposing one. Run it on a real slice of their work.",
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "technical",
+            "operational_fit"
           ]
         },
         {
@@ -310,6 +420,9 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "technical"
           ]
         },
         {
@@ -318,6 +431,48 @@
           "description": "Test the solution they've chosen against alternatives, with outside verification, and don't advance until it passes.",
           "buckets": [
             4
+          ],
+          "tags": [
+            "independent"
+          ]
+        },
+        {
+          "id": "confirm_commercial_details",
+          "label": "Confirm outstanding commercial details",
+          "description": "Walk through pricing, contract terms, and timelines. Resolve any remaining commercial questions rather than introducing new selling work.",
+          "buckets": [],
+          "tags": [
+            "transaction",
+            "minimal"
+          ]
+        },
+        {
+          "id": "provide_purchase_requirements",
+          "label": "Provide what the buyer needs to complete the purchase",
+          "description": "Supply procurement forms, security questionnaires, compliance documentation, or reference contacts the buyer needs to move forward internally.",
+          "buckets": [],
+          "tags": [
+            "transaction"
+          ]
+        },
+        {
+          "id": "clear_internal_blockers",
+          "label": "Clear internal blockers",
+          "description": "Help the buyer navigate their own approval process. Identify stakeholders who need to sign off and provide what they need.",
+          "buckets": [],
+          "tags": [
+            "transaction",
+            "decision_discovery"
+          ]
+        },
+        {
+          "id": "agree_next_steps_and_timeline",
+          "label": "Agree on next steps and timeline",
+          "description": "Establish a concrete path to completion with specific actions and owners. Transition explicitly from evaluation to implementation.",
+          "buckets": [],
+          "tags": [
+            "transaction",
+            "minimal"
           ]
         }
       ]
@@ -325,16 +480,20 @@
     {
       "id": "differentiation",
       "label": "Differentiation",
-      "purpose": "Establish why a solution is preferable to alternatives, including solving the problem internally.",
+      "purpose": "Establish why a solution is preferable to alternatives, including solving it internally. The buyer should better understand the relative merits and trade-offs of alternatives.",
       "baseline": 35,
       "tactics": [
         {
           "id": "don_t_introduce_competitors",
-          "label": "Don't introduce competitors",
-          "description": "Comparison isn't on their mind. Spend the effort elsewhere.",
+          "label": "Don't force unnecessary comparisons",
+          "description": "Avoid unnecessary competitive pitches, but expose relevant alternatives when it would improve the decision.",
           "buckets": [
             0
-          ]
+          ],
+          "tags": [
+            "meta"
+          ],
+          "guidance": true
         },
         {
           "id": "one_line_why_us",
@@ -342,6 +501,10 @@
           "description": "State why you in a sentence, and only when they ask.",
           "buckets": [
             1
+          ],
+          "tags": [
+            "vendor_comparison",
+            "minimal"
           ]
         },
         {
@@ -351,6 +514,10 @@
           "buckets": [
             2,
             3
+          ],
+          "tags": [
+            "vendor_comparison",
+            "outcome"
           ]
         },
         {
@@ -360,6 +527,9 @@
           "buckets": [
             2,
             3
+          ],
+          "tags": [
+            "vendor_comparison"
           ]
         },
         {
@@ -369,15 +539,23 @@
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "vendor_comparison"
           ]
         },
         {
           "id": "cost_of_building_it_themselves",
-          "label": "Cost of building it themselves",
-          "description": "Cost out doing it themselves honestly, including time, maintenance and opportunity cost.",
+          "label": "Check whether building is a live option",
+          "description": "First establish whether building is a live alternative and whether they want to own that capability. Only then cost it out.",
           "buckets": [
             3,
             4
+          ],
+          "tags": [
+            "build_vs_buy",
+            "diagnostic",
+            "build_vs_buy_test"
           ]
         },
         {
@@ -386,6 +564,250 @@
           "description": "Compare total risk and how fast each option delivers, not just features and price.",
           "buckets": [
             4
+          ],
+          "tags": [
+            "vendor_comparison",
+            "build_vs_buy",
+            "action_vs_inaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alignment",
+      "label": "Alignment",
+      "purpose": "Build a shared view of the problem, the goal and the approach across the people involved in the decision. Relevant parties should reach enough shared understanding to act collectively.",
+      "baseline": 30,
+      "tactics": [
+        {
+          "id": "leave_it_to_your_champion",
+          "label": "Confirm your contact can carry it",
+          "description": "Confirm your contact has the access, credibility and authority to handle the remaining alignment. Give them what they need.",
+          "buckets": [
+            0
+          ],
+          "tags": [
+            "meta"
+          ],
+          "guidance": true
+        },
+        {
+          "id": "check_others_share_the_goal",
+          "label": "Check that others share the goal",
+          "description": "Ask your contact who else is involved and whether they would describe the goal and the problem the same way.",
+          "buckets": [
+            1,
+            2
+          ],
+          "tags": [
+            "shared_objective"
+          ]
+        },
+        {
+          "id": "map_the_decision_group",
+          "label": "Map the decision group",
+          "description": "Find out who decides, who influences, who could block it, and what each of them cares about.",
+          "buckets": [
+            1,
+            2,
+            3
+          ],
+          "tags": [
+            "decision_rights"
+          ]
+        },
+        {
+          "id": "tailor_to_the_group",
+          "label": "Tailor with a coherent narrative",
+          "description": "Understand individual perspectives and incentives while maintaining a coherent shared narrative for the group.",
+          "buckets": [
+            2,
+            3,
+            4
+          ],
+          "tags": [
+            "shared_criteria"
+          ]
+        },
+        {
+          "id": "shared_problem_summary",
+          "label": "Write a shared problem summary",
+          "description": "Give your contact a neutral summary of the problem and goal that everyone can react to and correct.",
+          "buckets": [
+            2,
+            3,
+            4
+          ],
+          "tags": [
+            "shared_diagnosis"
+          ]
+        },
+        {
+          "id": "surface_disagreement_early",
+          "label": "Surface disagreements early",
+          "description": "Bring the differences between stakeholders into the open while they are still cheap to resolve.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "stakeholder_tradeoffs"
+          ]
+        },
+        {
+          "id": "equip_internal_builder",
+          "label": "Equip someone to build agreement",
+          "description": "Give the person best placed to build consensus the material and language to do it, in the form they would use.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "commitment"
+          ]
+        },
+        {
+          "id": "joint_working_session",
+          "label": "Joint working session",
+          "description": "Get the key people in one room to agree the problem, the criteria and the approach before comparing options.",
+          "buckets": [
+            4
+          ],
+          "tags": [
+            "shared_criteria",
+            "shared_objective"
+          ]
+        },
+        {
+          "id": "separate_goal_from_product",
+          "label": "Separate the goal from the product",
+          "description": "If people disagree about what they want, settle that before any discussion of what to buy.",
+          "buckets": [
+            4
+          ],
+          "tags": [
+            "shared_objective"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derisking",
+      "label": "De-risking",
+      "purpose": "Make it safe to commit by reducing the cost of being wrong and the effort of deciding. The exposure associated with making a decision should be reduced or better understood.",
+      "baseline": 30,
+      "tactics": [
+        {
+          "id": "keep_it_easy_to_buy",
+          "label": "Remove unnecessary friction",
+          "description": "Remove unnecessary friction while retaining safeguards proportional to the objective risk.",
+          "buckets": [
+            0
+          ],
+          "tags": [
+            "decision_simplification"
+          ]
+        },
+        {
+          "id": "easy_trial_or_exit",
+          "label": "Assess trial and exit provisions",
+          "description": "Assess whether the trial and exit provisions actually address the buyer's exposure. A trial may not reduce the risk that matters.",
+          "buckets": [
+            0,
+            1,
+            2
+          ],
+          "tags": [
+            "commitment_design"
+          ]
+        },
+        {
+          "id": "make_a_clear_recommendation",
+          "label": "Make a proportionate recommendation",
+          "description": "Make a recommendation proportional to the strength of the available evidence, and say what you would do in their position.",
+          "buckets": [
+            2,
+            3,
+            4
+          ],
+          "tags": [
+            "decision_simplification"
+          ]
+        },
+        {
+          "id": "start_small",
+          "label": "Start small",
+          "description": "Offer a limited first phase so the first commitment is modest and the learning is quick.",
+          "buckets": [
+            2,
+            3,
+            4
+          ],
+          "tags": [
+            "commitment_design",
+            "uncertainty_reduction"
+          ]
+        },
+        {
+          "id": "name_the_risks",
+          "label": "Name the risks and the plan for each",
+          "description": "Say what could go wrong and what would be done about it. Buyers trust sellers who raise it first.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "risk_awareness",
+            "objective_risk"
+          ]
+        },
+        {
+          "id": "define_the_way_out",
+          "label": "Define the way out",
+          "description": "Agree in advance what happens if it isn't working, and what it would cost to stop.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "commitment_design"
+          ]
+        },
+        {
+          "id": "decision_they_can_defend",
+          "label": "Give them a decision they can defend",
+          "description": "Summarize why this is a sound choice in the terms they would use to explain it to colleagues and leaders.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "personal_risk"
+          ]
+        },
+        {
+          "id": "show_what_happens_after_yes",
+          "label": "Show what happens after yes",
+          "description": "Lay out the first 90 days with named people, so the unknown becomes a plan.",
+          "buckets": [
+            3,
+            4
+          ],
+          "tags": [
+            "uncertainty_reduction",
+            "objective_risk"
+          ]
+        },
+        {
+          "id": "share_the_risk",
+          "label": "Share the risk",
+          "description": "Commitments such as staged payments, outcome-linked terms or guarantees show that you carry some of it too.",
+          "buckets": [
+            4
+          ],
+          "tags": [
+            "commitment_design",
+            "objective_risk"
           ]
         }
       ]

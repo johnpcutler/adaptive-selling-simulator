@@ -3,11 +3,13 @@ import type { Observation, ObservationKind } from "@adaptive-selling/model-engin
 export const KIND_LABELS: Record<ObservationKind, string> = {
   emphasize: "What to emphasize",
   avoid: "What to avoid",
-  assumption: "Assumptions to test",
+  assumption: "Hypotheses to test",
   watchout: "Watch-outs",
+  prerequisite: "Prerequisites",
+  signal: "Progress signals",
 };
 
-const ORDER: ObservationKind[] = ["emphasize", "avoid", "assumption", "watchout"];
+const ORDER: ObservationKind[] = ["emphasize", "avoid", "assumption", "watchout", "prerequisite", "signal"];
 
 interface Props {
   observations: Observation[];

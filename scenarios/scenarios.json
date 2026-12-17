@@ -14,7 +14,11 @@
         "execution_capability": 15,
         "implementation_experience": 10,
         "solution_conviction": 20,
-        "objective_soundness": 50
+        "objective_soundness": 50,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 20,
+        "decision_fit": 10,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "education",
@@ -35,7 +39,11 @@
         "execution_capability": 60,
         "implementation_experience": 75,
         "solution_conviction": 70,
-        "objective_soundness": 80
+        "objective_soundness": 80,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 50,
+        "decision_fit": 40,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "validation",
@@ -56,7 +64,11 @@
         "execution_capability": 50,
         "implementation_experience": 50,
         "solution_conviction": 75,
-        "objective_soundness": 45
+        "objective_soundness": 45,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 40,
+        "decision_fit": 25,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "reframing",
@@ -77,7 +89,11 @@
         "execution_capability": 30,
         "implementation_experience": 30,
         "solution_conviction": 30,
-        "objective_soundness": 60
+        "objective_soundness": 60,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 20,
+        "decision_fit": 15,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "discovery"
@@ -97,7 +113,11 @@
         "execution_capability": 45,
         "implementation_experience": 25,
         "solution_conviction": 55,
-        "objective_soundness": 55
+        "objective_soundness": 55,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 30,
+        "decision_fit": 20,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "discovery",
@@ -118,7 +138,11 @@
         "execution_capability": 90,
         "implementation_experience": 85,
         "solution_conviction": 70,
-        "objective_soundness": 75
+        "objective_soundness": 75,
+        "decision_build_vs_buy": 40,
+        "decision_vendor": 20,
+        "decision_fit": 15,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "differentiation"
@@ -138,7 +162,11 @@
         "execution_capability": 35,
         "implementation_experience": 40,
         "solution_conviction": 40,
-        "objective_soundness": 55
+        "objective_soundness": 55,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 30,
+        "decision_fit": 20,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "validation",
@@ -159,7 +187,11 @@
         "solution_conviction": 90,
         "execution_capability": 40,
         "implementation_experience": 40,
-        "objective_soundness": 50
+        "objective_soundness": 50,
+        "decision_build_vs_buy": 80,
+        "decision_vendor": 60,
+        "decision_fit": 40,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "reframing",
@@ -180,11 +212,1275 @@
         "solution_evaluation": 45,
         "solution_conviction": 50,
         "execution_capability": 45,
-        "implementation_experience": 45
+        "implementation_experience": 45,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 30,
+        "decision_fit": 15,
+        "selected_alternative": 50
       },
       "expectedEmphasis": [
         "reframing",
         "discovery"
+      ]
+    },
+    {
+      "id": "afraid_to_decide",
+      "name": "Understands the problem, afraid to choose",
+      "description": "A clear and accurate view of the problem, a high-stakes decision, and a lot of worry about being blamed if it goes wrong.",
+      "values": {
+        "objective_clarity": 75,
+        "objective_soundness": 70,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 75,
+        "solution_awareness": 65,
+        "solution_evaluation": 60,
+        "stakes": 85,
+        "decision_anxiety": 85,
+        "group_alignment": 60,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 40,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "derisking",
+        "validation"
+      ]
+    },
+    {
+      "id": "divided_committee",
+      "name": "Divided buying committee",
+      "description": "Several people with different views of the problem, on a decision that matters. Your contact is only one voice.",
+      "values": {
+        "problem_clarity": 55,
+        "diagnostic_accuracy": 45,
+        "stakes": 75,
+        "group_alignment": 15,
+        "decision_build_vs_buy": 40,
+        "decision_vendor": 25,
+        "decision_fit": 20,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "alignment",
+        "discovery"
+      ]
+    },
+    {
+      "id": "skeptical_with_a_story",
+      "name": "Skeptic with a confident (wrong) story",
+      "description": "Confident in a diagnosis that looks wrong, and wary of anything the seller says. Reframing is needed, but not yet possible.",
+      "values": {
+        "objective_clarity": 75,
+        "relevant_experience": 70,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 20,
+        "solution_conviction": 70,
+        "information_trust": 15,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 30,
+        "decision_fit": 15,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "discovery",
+        "validation"
+      ]
+    },
+    {
+      "id": "first_time_buyer",
+      "name": "First-time purchase",
+      "description": "This kind of purchase is new to them: no precedent, no criteria, and little idea what exists.",
+      "values": {
+        "purchase_novelty": 90,
+        "relevant_experience": 30,
+        "solution_awareness": 20,
+        "solution_evaluation": 25,
+        "implementation_experience": 30,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 20,
+        "decision_fit": 10,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "discovery"
+      ]
+    },
+    {
+      "id": "routine_rebuy",
+      "name": "Routine repurchase",
+      "description": "They buy this regularly, know the options, and have an incumbent. The question is whether there is a reason to switch.",
+      "values": {
+        "purchase_novelty": 10,
+        "solution_awareness": 80,
+        "solution_evaluation": 80,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 75,
+        "objective_clarity": 75,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 95,
+        "decision_fit": 85,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "expert_outsourcer",
+      "name": "Expert who chose to buy",
+      "description": "Could solve it independently and knows exactly what is needed, but has decided buying is more advantageous than building. Needs efficiency, evidence and minimal friction.",
+      "values": {
+        "objective_clarity": 95,
+        "objective_soundness": 95,
+        "relevant_experience": 95,
+        "problem_clarity": 95,
+        "diagnostic_accuracy": 95,
+        "solution_awareness": 95,
+        "solution_evaluation": 95,
+        "solution_conviction": 90,
+        "execution_capability": 95,
+        "implementation_experience": 95,
+        "purchase_novelty": 20,
+        "stakes": 50,
+        "group_alignment": 90,
+        "decision_anxiety": 15,
+        "information_trust": 50,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 90,
+        "decision_fit": 80,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "differentiation"
+      ]
+    },
+    {
+      "id": "problem_expert",
+      "name": "Problem expert, solution novice",
+      "description": "Understands the operational problem intimately but has limited awareness of how it might be solved. Needs exposure to different solution approaches.",
+      "values": {
+        "objective_clarity": 85,
+        "objective_soundness": 90,
+        "relevant_experience": 85,
+        "problem_clarity": 95,
+        "diagnostic_accuracy": 95,
+        "solution_awareness": 20,
+        "solution_evaluation": 35,
+        "solution_conviction": 15,
+        "execution_capability": 25,
+        "implementation_experience": 20,
+        "purchase_novelty": 85,
+        "stakes": 65,
+        "group_alignment": 75,
+        "decision_anxiety": 40,
+        "information_trust": 50,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 20,
+        "decision_fit": 15,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education"
+      ]
+    },
+    {
+      "id": "once_burned",
+      "name": "Once-burned buyer",
+      "description": "Extensive experience, including failed implementations. Highly skeptical and afraid of repeating past mistakes. Needs credible evidence, transparency and risk reduction.",
+      "values": {
+        "objective_clarity": 90,
+        "objective_soundness": 90,
+        "relevant_experience": 95,
+        "problem_clarity": 90,
+        "diagnostic_accuracy": 85,
+        "solution_awareness": 90,
+        "solution_evaluation": 90,
+        "solution_conviction": 40,
+        "execution_capability": 65,
+        "implementation_experience": 95,
+        "purchase_novelty": 35,
+        "stakes": 90,
+        "group_alignment": 70,
+        "decision_anxiety": 95,
+        "information_trust": 10,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 20,
+        "decision_fit": 10,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "validation",
+        "derisking"
+      ]
+    },
+    {
+      "id": "decisive_high_stakes",
+      "name": "Decisive high-stakes buyer",
+      "description": "Experienced, knowledgeable and comfortable making consequential decisions despite substantial risk. Needs direct answers, rigorous evidence and speed.",
+      "values": {
+        "objective_clarity": 95,
+        "objective_soundness": 95,
+        "relevant_experience": 90,
+        "problem_clarity": 90,
+        "diagnostic_accuracy": 90,
+        "solution_awareness": 90,
+        "solution_evaluation": 95,
+        "solution_conviction": 75,
+        "execution_capability": 70,
+        "implementation_experience": 85,
+        "purchase_novelty": 50,
+        "stakes": 100,
+        "group_alignment": 90,
+        "decision_anxiety": 10,
+        "information_trust": 60,
+        "decision_build_vs_buy": 85,
+        "decision_vendor": 65,
+        "decision_fit": 50,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "trusting_believer",
+      "name": "Trusting believer",
+      "description": "Limited independent evaluation capabilities but considerable faith in the seller and conviction about the proposed solution. An easy sale that may not be a good sale.",
+      "values": {
+        "objective_clarity": 60,
+        "objective_soundness": 55,
+        "relevant_experience": 20,
+        "problem_clarity": 40,
+        "diagnostic_accuracy": 35,
+        "solution_awareness": 40,
+        "solution_evaluation": 15,
+        "solution_conviction": 95,
+        "execution_capability": 10,
+        "implementation_experience": 10,
+        "purchase_novelty": 90,
+        "stakes": 70,
+        "group_alignment": 80,
+        "decision_anxiety": 15,
+        "information_trust": 100,
+        "decision_build_vs_buy": 85,
+        "decision_vendor": 70,
+        "decision_fit": 50,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "discovery"
+      ]
+    },
+    {
+      "id": "mandated_buyer",
+      "name": "Mandated buyer",
+      "description": "Tasked with buying something specific. May not agree with the objective, diagnosis or proposed approach. A divided group, high stakes, and fear of getting it wrong.",
+      "values": {
+        "objective_clarity": 85,
+        "objective_soundness": 35,
+        "relevant_experience": 60,
+        "problem_clarity": 55,
+        "diagnostic_accuracy": 45,
+        "solution_awareness": 75,
+        "solution_evaluation": 75,
+        "solution_conviction": 90,
+        "execution_capability": 45,
+        "implementation_experience": 60,
+        "purchase_novelty": 70,
+        "stakes": 85,
+        "group_alignment": 20,
+        "decision_anxiety": 85,
+        "information_trust": 30,
+        "decision_build_vs_buy": 85,
+        "decision_vendor": 50,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "discovery",
+        "validation",
+        "derisking"
+      ]
+    },
+    {
+      "id": "expert_ready_to_buy",
+      "name": "Expert ready to purchase immediately",
+      "description": "Has done the research, compared alternatives, and is ready to buy. Has three specific questions. Tests whether the model can recommend almost no selling.",
+      "values": {
+        "objective_clarity": 95,
+        "objective_soundness": 95,
+        "relevant_experience": 90,
+        "problem_clarity": 95,
+        "diagnostic_accuracy": 90,
+        "solution_awareness": 95,
+        "solution_evaluation": 95,
+        "solution_conviction": 85,
+        "execution_capability": 85,
+        "implementation_experience": 80,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 90,
+        "decision_anxiety": 10,
+        "information_trust": 70,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 90,
+        "decision_fit": 75,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "inexperienced_but_right",
+      "name": "Inexperienced buyer who is right",
+      "description": "Limited experience but their objective, diagnosis and chosen approach are all sound. Tests whether lack of experience creates unnecessary reframing.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 85,
+        "relevant_experience": 15,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 80,
+        "solution_awareness": 40,
+        "solution_evaluation": 35,
+        "solution_conviction": 60,
+        "execution_capability": 25,
+        "implementation_experience": 10,
+        "purchase_novelty": 85,
+        "stakes": 60,
+        "group_alignment": 75,
+        "decision_anxiety": 40,
+        "information_trust": 55,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 40,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education"
+      ]
+    },
+    {
+      "id": "low_stakes_terrified",
+      "name": "Low-stakes but terrified buyer",
+      "description": "An objectively small, easy-to-reverse decision, but the buyer is paralyzed by fear of personal consequences. Tests whether personal risk is distinguished from objective risk.",
+      "values": {
+        "objective_clarity": 75,
+        "objective_soundness": 80,
+        "relevant_experience": 50,
+        "problem_clarity": 70,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 65,
+        "solution_evaluation": 60,
+        "solution_conviction": 40,
+        "execution_capability": 50,
+        "implementation_experience": 45,
+        "purchase_novelty": 50,
+        "stakes": 15,
+        "group_alignment": 70,
+        "decision_anxiety": 95,
+        "information_trust": 40,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 40,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "derisking",
+        "validation"
+      ]
+    },
+    {
+      "id": "high_stakes_fearless_novice",
+      "name": "High-stakes, fearless novice",
+      "description": "A major decision by someone with little experience and no fear. Tests whether low fear suppresses safeguards that the objective risk demands.",
+      "values": {
+        "objective_clarity": 60,
+        "objective_soundness": 70,
+        "relevant_experience": 15,
+        "problem_clarity": 45,
+        "diagnostic_accuracy": 50,
+        "solution_awareness": 25,
+        "solution_evaluation": 20,
+        "solution_conviction": 30,
+        "execution_capability": 20,
+        "implementation_experience": 10,
+        "purchase_novelty": 95,
+        "stakes": 90,
+        "group_alignment": 65,
+        "decision_anxiety": 10,
+        "information_trust": 60,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 25,
+        "decision_fit": 15,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "discovery"
+      ]
+    },
+    {
+      "id": "aligned_group_wrong_objective",
+      "name": "Aligned group pursuing the wrong objective",
+      "description": "Everyone agrees, but the objective is misguided. Tests whether alignment is confused with correctness.",
+      "values": {
+        "objective_clarity": 90,
+        "objective_soundness": 20,
+        "relevant_experience": 65,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 40,
+        "solution_awareness": 75,
+        "solution_evaluation": 70,
+        "solution_conviction": 80,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 40,
+        "stakes": 75,
+        "group_alignment": 95,
+        "decision_anxiety": 15,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 50,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "reframing"
+      ]
+    },
+    {
+      "id": "skeptical_but_capable",
+      "name": "Skeptical but highly capable buyer",
+      "description": "Healthy skepticism toward the seller, combined with strong evaluation capabilities. Tests whether skepticism is mistakenly treated as an obstacle.",
+      "values": {
+        "objective_clarity": 85,
+        "objective_soundness": 85,
+        "relevant_experience": 80,
+        "problem_clarity": 85,
+        "diagnostic_accuracy": 80,
+        "solution_awareness": 90,
+        "solution_evaluation": 90,
+        "solution_conviction": 50,
+        "execution_capability": 70,
+        "implementation_experience": 70,
+        "purchase_novelty": 45,
+        "stakes": 70,
+        "group_alignment": 80,
+        "decision_anxiety": 25,
+        "information_trust": 15,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 40,
+        "decision_fit": 25,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_low_stakes_baseline",
+      "name": "Matched pair: low stakes baseline",
+      "description": "A capable buyer with low stakes and low fear. Baseline for the risk-independence test.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 80,
+        "relevant_experience": 70,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 75,
+        "solution_awareness": 80,
+        "solution_evaluation": 80,
+        "solution_conviction": 60,
+        "execution_capability": 65,
+        "implementation_experience": 60,
+        "purchase_novelty": 40,
+        "stakes": 15,
+        "group_alignment": 80,
+        "decision_anxiety": 10,
+        "information_trust": 55,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_high_stakes_same_buyer",
+      "name": "Matched pair: same buyer, high stakes",
+      "description": "Same capable buyer, but stakes raised to 95. Objective safeguards should increase regardless of fear.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 80,
+        "relevant_experience": 70,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 75,
+        "solution_awareness": 80,
+        "solution_evaluation": 80,
+        "solution_conviction": 60,
+        "execution_capability": 65,
+        "implementation_experience": 60,
+        "purchase_novelty": 40,
+        "stakes": 95,
+        "group_alignment": 80,
+        "decision_anxiety": 10,
+        "information_trust": 55,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_trust_low_eval_low_trust",
+      "name": "Matched pair: low evaluation, skeptical",
+      "description": "A buyer who can't evaluate alternatives and doesn't trust the seller. The seller must earn credibility first.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 30,
+        "problem_clarity": 60,
+        "diagnostic_accuracy": 55,
+        "solution_awareness": 50,
+        "solution_evaluation": 20,
+        "solution_conviction": 50,
+        "execution_capability": 30,
+        "implementation_experience": 20,
+        "purchase_novelty": 75,
+        "stakes": 65,
+        "group_alignment": 70,
+        "decision_anxiety": 45,
+        "information_trust": 15,
+        "decision_build_vs_buy": 65,
+        "decision_vendor": 40,
+        "decision_fit": 25,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "discovery"
+      ]
+    },
+    {
+      "id": "pair_trust_low_eval_high_trust",
+      "name": "Matched pair: low evaluation, trusting",
+      "description": "Same buyer but trusts the seller completely. The seller's responsibility to verify fit should increase, not decrease.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 30,
+        "problem_clarity": 60,
+        "diagnostic_accuracy": 55,
+        "solution_awareness": 50,
+        "solution_evaluation": 20,
+        "solution_conviction": 50,
+        "execution_capability": 30,
+        "implementation_experience": 20,
+        "purchase_novelty": 75,
+        "stakes": 65,
+        "group_alignment": 70,
+        "decision_anxiety": 45,
+        "information_trust": 95,
+        "decision_build_vs_buy": 65,
+        "decision_vendor": 40,
+        "decision_fit": 25,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "derisking"
+      ]
+    },
+    {
+      "id": "pair_soundness_high",
+      "name": "Matched pair: sound objective",
+      "description": "A buyer with a sound, clearly articulated objective. Baseline for the objective-soundness test.",
+      "values": {
+        "objective_clarity": 90,
+        "objective_soundness": 90,
+        "relevant_experience": 65,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 70,
+        "solution_evaluation": 70,
+        "solution_conviction": 75,
+        "execution_capability": 55,
+        "implementation_experience": 50,
+        "purchase_novelty": 45,
+        "stakes": 65,
+        "group_alignment": 75,
+        "decision_anxiety": 30,
+        "information_trust": 55,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_soundness_low",
+      "name": "Matched pair: unsound objective",
+      "description": "Same buyer but objective soundness dropped to 15. Reframing the objective itself should increase substantially.",
+      "values": {
+        "objective_clarity": 90,
+        "objective_soundness": 15,
+        "relevant_experience": 65,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 70,
+        "solution_evaluation": 70,
+        "solution_conviction": 75,
+        "execution_capability": 55,
+        "implementation_experience": 50,
+        "purchase_novelty": 45,
+        "stakes": 65,
+        "group_alignment": 75,
+        "decision_anxiety": 30,
+        "information_trust": 55,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "reframing"
+      ]
+    },
+    {
+      "id": "pair_fear_low",
+      "name": "Matched pair: low fear baseline",
+      "description": "Moderate buyer, low decision anxiety. Baseline for fear-independence test.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 65,
+        "group_alignment": 70,
+        "decision_anxiety": 10,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_fear_high",
+      "name": "Matched pair: same buyer, high fear",
+      "description": "Same buyer, fear raised to 95. Personal-risk tactics should increase; objective safeguards remain constant.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 65,
+        "group_alignment": 70,
+        "decision_anxiety": 95,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "derisking",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_experience_low",
+      "name": "Matched pair: low experience",
+      "description": "A buyer with no relevant experience. Domain education should be high.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 10,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 35,
+        "decision_fit": 25,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_experience_high",
+      "name": "Matched pair: high experience",
+      "description": "Same buyer, highly experienced. Domain education should drop without necessarily reducing solution-space education.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 95,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 60,
+        "decision_vendor": 35,
+        "decision_fit": 25,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_diagnosis_accurate",
+      "name": "Matched pair: accurate diagnosis",
+      "description": "A buyer with an accurate diagnosis. Baseline for diagnostic-independence test.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 95,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_diagnosis_inaccurate",
+      "name": "Matched pair: inaccurate diagnosis",
+      "description": "Same buyer, diagnosis inaccurate. Diagnostic investigation should increase without necessarily triggering objective reframing.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 10,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "reframing"
+      ]
+    },
+    {
+      "id": "pair_aligned_group",
+      "name": "Matched pair: aligned group",
+      "description": "A buying group that fully agrees. Alignment work should be minimal.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 95,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "pair_divided_group",
+      "name": "Matched pair: divided group",
+      "description": "Same buyer, group deeply divided. Alignment should increase without assuming the objective is wrong.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 60,
+        "solution_evaluation": 50,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 10,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 70,
+        "decision_vendor": 45,
+        "decision_fit": 35,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "alignment",
+        "discovery"
+      ]
+    },
+    {
+      "id": "pair_awareness_low",
+      "name": "Matched pair: low solution awareness",
+      "description": "A buyer who doesn't know what solutions exist. Landscape education should be high.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 10,
+        "solution_evaluation": 30,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 55,
+        "decision_vendor": 30,
+        "decision_fit": 20,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "education"
+      ]
+    },
+    {
+      "id": "pair_awareness_high",
+      "name": "Matched pair: high solution awareness",
+      "description": "Same buyer, highly aware. Education should drop without automatically assuming evaluation capability.",
+      "values": {
+        "objective_clarity": 70,
+        "objective_soundness": 70,
+        "relevant_experience": 50,
+        "problem_clarity": 65,
+        "diagnostic_accuracy": 65,
+        "solution_awareness": 95,
+        "solution_evaluation": 30,
+        "solution_conviction": 50,
+        "execution_capability": 50,
+        "implementation_experience": 50,
+        "purchase_novelty": 50,
+        "stakes": 50,
+        "group_alignment": 70,
+        "decision_anxiety": 50,
+        "information_trust": 50,
+        "decision_build_vs_buy": 55,
+        "decision_vendor": 30,
+        "decision_fit": 20,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "settled_buyer_specific_questions",
+      "name": "Settled buyer with specific questions",
+      "description": "Has decided to buy externally, chosen a vendor, but has specific remaining questions about fit. Should facilitate, not reopen.",
+      "values": {
+        "objective_clarity": 85,
+        "objective_soundness": 80,
+        "relevant_experience": 70,
+        "problem_clarity": 80,
+        "diagnostic_accuracy": 75,
+        "solution_awareness": 90,
+        "solution_evaluation": 80,
+        "solution_conviction": 85,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 80,
+        "decision_anxiety": 25,
+        "information_trust": 70,
+        "decision_build_vs_buy": 90,
+        "decision_vendor": 80,
+        "decision_fit": 45,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "fully_settled_facilitate",
+      "name": "Fully settled buyer — facilitate transaction",
+      "description": "All key decisions settled. The model should recommend minimal selling and transaction facilitation.",
+      "values": {
+        "objective_clarity": 90,
+        "objective_soundness": 85,
+        "relevant_experience": 80,
+        "problem_clarity": 85,
+        "diagnostic_accuracy": 80,
+        "solution_awareness": 90,
+        "solution_evaluation": 85,
+        "solution_conviction": 90,
+        "execution_capability": 65,
+        "implementation_experience": 70,
+        "purchase_novelty": 20,
+        "stakes": 55,
+        "group_alignment": 85,
+        "decision_anxiety": 15,
+        "information_trust": 75,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 95,
+        "decision_fit": 90,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "open_build_vs_buy_capable",
+      "name": "Open build-vs-buy with capable team",
+      "description": "A capable internal team is actively considering whether to build. Build-vs-buy should be conditional, not forced.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 70,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 65,
+        "solution_evaluation": 60,
+        "solution_conviction": 50,
+        "execution_capability": 85,
+        "implementation_experience": 70,
+        "purchase_novelty": 40,
+        "stakes": 65,
+        "group_alignment": 70,
+        "decision_anxiety": 30,
+        "information_trust": 55,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 30,
+        "decision_fit": 30,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation",
+        "validation"
+      ]
+    },
+    {
+      "id": "ds_settled_build_internally",
+      "name": "Settled on building internally",
+      "description": "The buyer has soundly decided to build the solution themselves. The seller should respect this decision, offer complementary help or disengage gracefully.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 85,
+        "implementation_experience": 80,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 10,
+        "decision_vendor": 10,
+        "decision_fit": 50,
+        "selected_alternative": 30
+      },
+      "expectedEmphasis": [
+        "differentiation"
+      ]
+    },
+    {
+      "id": "ds_settled_our_product",
+      "name": "Settled on our product",
+      "description": "The buyer has chosen to buy externally, selected our product, and is ready to proceed. Facilitate the transaction.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 85,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 95,
+        "decision_fit": 75,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "ds_settled_competitor",
+      "name": "Settled on a competitor",
+      "description": "The buyer has chosen to buy externally and selected a competitor. Unless meaningful new evidence warrants revisiting, respect the decision.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 80,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 95,
+        "decision_vendor": 95,
+        "decision_fit": 20,
+        "selected_alternative": 90
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "ds_category_settled_vendor_open",
+      "name": "Settled on category, vendor still open",
+      "description": "The buyer has decided to buy externally but hasn't chosen a vendor yet. Provide vendor-specific differentiation.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 90,
+        "decision_vendor": 30,
+        "decision_fit": 20,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation"
+      ]
+    },
+    {
+      "id": "ds_vendor_chosen_fit_unclear",
+      "name": "Vendor chosen, fit not established",
+      "description": "The buyer has chosen a vendor but hasn't validated whether the solution actually fits their needs. Focus on material fit uncertainties.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 90,
+        "decision_vendor": 85,
+        "decision_fit": 25,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "ds_vendor_chosen_fit_established",
+      "name": "Vendor chosen, fit established",
+      "description": "The buyer has chosen a vendor and established fit. Avoid redundant validation; facilitate the transaction.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 90,
+        "decision_vendor": 85,
+        "decision_fit": 85,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "validation"
+      ]
+    },
+    {
+      "id": "ds_decision_invalidated",
+      "name": "Settled decision invalidated by new evidence",
+      "description": "The buyer had settled on a vendor but new evidence (inaccurate diagnosis, low fit) warrants reopening only the affected decision.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 30,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 20,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 90,
+        "decision_vendor": 90,
+        "decision_fit": 10,
+        "selected_alternative": 10
+      },
+      "expectedEmphasis": [
+        "reframing",
+        "discovery"
+      ]
+    },
+    {
+      "id": "ds_unknown_vs_open",
+      "name": "Decision state unknown — baseline",
+      "description": "No decision state information is available. The seller should investigate rather than assume any decision has been made.",
+      "values": {
+        "objective_clarity": 80,
+        "objective_soundness": 75,
+        "relevant_experience": 65,
+        "problem_clarity": 75,
+        "diagnostic_accuracy": 70,
+        "solution_awareness": 75,
+        "solution_evaluation": 65,
+        "solution_conviction": 70,
+        "execution_capability": 60,
+        "implementation_experience": 55,
+        "purchase_novelty": 30,
+        "stakes": 60,
+        "group_alignment": 70,
+        "decision_anxiety": 25,
+        "information_trust": 65,
+        "decision_build_vs_buy": 50,
+        "decision_vendor": 50,
+        "decision_fit": 50,
+        "selected_alternative": 50
+      },
+      "expectedEmphasis": [
+        "differentiation"
       ]
     }
   ]

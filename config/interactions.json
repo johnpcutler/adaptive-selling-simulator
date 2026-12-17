@@ -91,6 +91,11 @@
           "dimension": "implementation_experience",
           "op": "gte",
           "value": 65
+        },
+        {
+          "dimension": "decision_build_vs_buy",
+          "op": "lte",
+          "value": 60
         }
       ],
       "effects": [
@@ -240,6 +245,200 @@
         {
           "motion": "discovery",
           "points": 30
+        }
+      ]
+    },
+    {
+      "id": "high_stakes_and_afraid",
+      "label": "High stakes and afraid of getting it wrong",
+      "description": "Stakes raise the cost of an error and fear raises how much the buyer weighs it. The buyer needs the risk visibly reduced before anything else will land.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "gte",
+          "value": 65
+        }
+      ],
+      "effects": [
+        {
+          "motion": "validation",
+          "points": 20
+        },
+        {
+          "motion": "derisking",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "split_group_high_stakes",
+      "label": "Divided group on a high-stakes decision",
+      "description": "When people who will shape the decision disagree about the goal, the first job is a shared understanding of the problem, before any solution is weighed.",
+      "when": [
+        {
+          "dimension": "group_alignment",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 60
+        }
+      ],
+      "effects": [
+        {
+          "motion": "discovery",
+          "points": 15
+        },
+        {
+          "motion": "education",
+          "points": 10
+        },
+        {
+          "motion": "alignment",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "needs_challenge_but_distrusted",
+      "label": "Seems to need a challenge, but doesn't trust the seller yet",
+      "description": "The buyer has a confident diagnosis that looks wrong, which would normally call for reframing. Without trust the challenge is likely to be dismissed, so credibility has to be built first by understanding their view and showing evidence they can check.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "lte",
+          "value": 35
+        },
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 60
+        },
+        {
+          "dimension": "diagnostic_accuracy",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "effects": [
+        {
+          "motion": "reframing",
+          "points": -30
+        },
+        {
+          "motion": "discovery",
+          "points": 10
+        },
+        {
+          "motion": "validation",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "high_stakes_low_fear",
+      "label": "High objective risk but no subjective fear",
+      "description": "The buyer is comfortable deciding, but the objective stakes are high. They need commercial, operational and implementation safeguards even if they don't feel anxious.",
+      "when": [
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "decision_anxiety",
+          "op": "lte",
+          "value": 30
+        }
+      ],
+      "effects": [
+        {
+          "motion": "derisking",
+          "points": 20
+        },
+        {
+          "motion": "validation",
+          "points": 10
+        }
+      ]
+    },
+    {
+      "id": "trusting_but_unable_to_evaluate",
+      "label": "High trust and low evaluation capability",
+      "description": "The buyer trusts the seller but cannot independently verify claims. The responsibility for ensuring fit falls on the seller.",
+      "when": [
+        {
+          "dimension": "information_trust",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "solution_evaluation",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "validation",
+          "points": 20
+        },
+        {
+          "motion": "derisking",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "experienced_high_stakes",
+      "label": "Experienced buyer in a high-stakes situation",
+      "description": "Even when the buyer understands the problem, the seller needs to understand their specific context, history and constraints before proposing anything.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 75
+        },
+        {
+          "dimension": "stakes",
+          "op": "gte",
+          "value": 70
+        }
+      ],
+      "effects": [
+        {
+          "motion": "discovery",
+          "points": 15
+        }
+      ]
+    },
+    {
+      "id": "experienced_but_unaware",
+      "label": "Experience doesn't cover the solution landscape",
+      "description": "A buyer with high domain experience but low solution awareness still needs solution-space education.",
+      "when": [
+        {
+          "dimension": "relevant_experience",
+          "op": "gte",
+          "value": 70
+        },
+        {
+          "dimension": "solution_awareness",
+          "op": "lte",
+          "value": 40
+        }
+      ],
+      "effects": [
+        {
+          "motion": "education",
+          "points": 15
         }
       ]
     }

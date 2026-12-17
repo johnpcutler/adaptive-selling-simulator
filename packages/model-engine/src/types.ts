@@ -34,18 +34,41 @@ export interface Motion {
   tactics?: Tactic[];
 }
 
+/** The overall orientation toward the buyer, determined from evaluation results. */
+export type EngagementPosture = "explore" | "develop" | "evaluate" | "facilitate" | "pause" | "disengage";
+
 /** A concrete thing a seller does. Tactics do not affect scores. */
 export interface Tactic {
   id: string;
   label: string;
   /** What the seller actually does. */
   description: string;
+  /** True for behavioral guidance rather than actionable work (e.g. "don't repeat what they know"). */
+  guidance?: boolean;
   /**
    * The score buckets in which this tactic applies. Buckets are numbered from 0
    * and are 20 points wide: 0 = 0–19, 1 = 20–39, 2 = 40–59, 3 = 60–79, 4 = 80–100.
    * A tactic can belong to several buckets.
    */
   buckets: number[];
+  /**
+   * Sub-motion tags describing what kind of work this tactic represents within
+   * its motion (e.g. "objective_risk", "solution_space", "prior_attempt").
+   * Used for more targeted recommendations. Optional.
+   */
+  tags?: string[];
+}
+
+/** A tactic selected for the current score, possibly annotated with effect markers. */
+export interface SelectedTactic extends Tactic {
+  /** True when a prerequisite must be met before this work is appropriate. */
+  deferred?: boolean;
+  /** True when this work is only appropriate if a hypothesis is confirmed. */
+  conditional?: boolean;
+  /** True when this tactic tests a hypothesis rather than depending on its result. */
+  conditionTest?: boolean;
+  /** True when potentially useful but should not be proactively initiated. */
+  availableOnRequest?: boolean;
 }
 
 /**
@@ -114,7 +137,30 @@ export interface Interaction {
   effects: InteractionEffect[];
 }
 
-export type ObservationKind = "emphasize" | "avoid" | "assumption" | "watchout";
+export type ObservationKind = "emphasize" | "avoid" | "assumption" | "watchout" | "prerequisite" | "signal";
+
+/**
+ * Structured effects that connect an interpretation rule to tactic selection.
+ * When a rule fires, its effects influence which tactics are shown.
+ */
+export interface RuleEffects {
+  /** Boost tactics tagged with these sub-motion categories. */
+  emphasizeTags?: string[];
+  /** Suppress tactics tagged with these sub-motion categories. */
+  deprioritizeTags?: string[];
+  /** Ensure at least one tactic with these tags appears, even outside its score bucket. */
+  requireTags?: string[];
+  /** Work that matters but should happen after a prerequisite is met. Tactics are included but marked deferred. */
+  deferTags?: string[];
+  /** Work that becomes appropriate only if a hypothesis is confirmed. Tactics are included but marked conditional. */
+  conditionalTags?: string[];
+  /** Tactics with these tags are excluded entirely — unnecessary or inappropriate given what is known. Wins over all other effects. */
+  excludeTags?: string[];
+  /** Tactics with these tags are potentially useful but should not be proactively initiated. */
+  availableOnRequestTags?: string[];
+  /** Tactics with these tags test a hypothesis rather than depending on the result. Distinct from conditional. */
+  conditionTestTags?: string[];
+}
 
 export interface InterpretationRule {
   id: string;
@@ -125,6 +171,13 @@ export interface InterpretationRule {
   priority?: number;
   /** Minimum activation required to show the rule. Default 0.5. */
   minActivation?: number;
+  /**
+   * Semantic group key. Within each kind, only the highest-scoring rule per
+   * group is shown. Rules without a group are always eligible.
+   */
+  group?: string;
+  /** Structured effects that influence tactic selection when this rule fires. */
+  effects?: RuleEffects;
 }
 
 export interface ModelMeta {
@@ -136,6 +189,8 @@ export interface ModelMeta {
 export interface InterpretationsConfig {
   /** Maximum number of observations shown per kind. Default 2. */
   maxPerKind?: number;
+  /** Maximum tactics pulled from outside the bucket per required tag. Default 2. */
+  maxPerRequiredTag?: number;
   rules: InterpretationRule[];
 }
 
@@ -152,6 +207,15 @@ export interface ModelConfig {
 
 /** Dimension id -> value (0–100). Missing dimensions fall back to defaults. */
 export type BuyerProfile = Record<string, number>;
+
+/** Dimension id -> {min, max} range (0–100). Used for confidence / range mode. */
+export type BuyerRange = Record<string, { min: number; max: number }>;
+
+/** Per-motion guaranteed score bounds for a buyer range. */
+export interface ScoreBounds {
+  min: Record<string, number>;
+  max: Record<string, number>;
+}
 
 export interface DirectContribution {
   dimension: string;
@@ -189,6 +253,28 @@ export interface Observation {
   message: string;
   activation: number;
   priority: number;
+  /** Structured effects from this observation's rule, if any. */
+  effects?: RuleEffects;
+}
+
+/**
+ * Aggregated tactic effects collected from all fired interpretation rules.
+ * Passed to `activeTactics()` to influence tactic selection.
+ */
+export interface AggregatedEffects {
+  emphasizedTags: string[];
+  deprioritizedTags: string[];
+  requiredTags: string[];
+  /** Tags for work that matters but should happen after a prerequisite is met. */
+  deferredTags: string[];
+  /** Tags for work that becomes appropriate only if a hypothesis is confirmed. */
+  conditionalTags: string[];
+  /** Tags for tactics that are excluded entirely — unnecessary or inappropriate. */
+  excludedTags: string[];
+  /** Tags for tactics that are available on request but not proactively recommended. */
+  availableOnRequestTags: string[];
+  /** Tags for tactics that test a hypothesis rather than depending on the result. */
+  conditionTestTags: string[];
 }
 
 export interface EvaluationResult {
@@ -196,6 +282,8 @@ export interface EvaluationResult {
   scores: Record<string, number>;
   breakdown: Record<string, MotionBreakdown>;
   observations: Observation[];
+  /** Aggregated tactic effects from all fired interpretation rules. */
+  tacticEffects: AggregatedEffects;
 }
 
 /** A named buyer profile; doubles as a model test fixture. */

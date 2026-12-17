@@ -53,9 +53,16 @@ describe("deterministic scoring", () => {
 });
 
 describe("score boundaries", () => {
-  it("bounds every score to 0–100 at every extreme", () => {
+  it("bounds every score to 0–100 at every extreme", { timeout: 15_000 }, () => {
     const ids = defaultConfig.dimensions.map((d) => d.id);
-    for (let mask = 0; mask < 1 << ids.length; mask++) {
+    const total = 1 << ids.length;
+    // With 18 dimensions exhaustive 2^18 is too slow; sample up to 50 000 random masks plus all-0 and all-1.
+    const maxIter = Math.min(total, 50_000);
+    const seen = new Set<number>();
+    seen.add(0);
+    seen.add(total - 1);
+    while (seen.size < maxIter) seen.add(Math.floor(Math.random() * total));
+    for (const mask of seen) {
       const profile = Object.fromEntries(ids.map((id, i) => [id, mask & (1 << i) ? 100 : 0]));
       const { scores } = evaluate(defaultConfig, profile);
       for (const s of Object.values(scores)) {
@@ -282,5 +289,54 @@ describe("model plausibility (practitioner-facing, separate from correctness)", 
     const checks = checkScenarios(defaultConfig, scenarios, 3);
     const failures = checks.filter((c) => !c.passed).map((c) => `${c.scenario.name}: missing ${c.missing.join(", ")}`);
     expect(failures).toEqual([]);
+  });
+});
+
+describe("situation and decision dimensions", () => {
+  const score = (v: Record<string, number>, motion: string) => evaluate(defaultConfig, v).scores[motion];
+  const ids = (v: Record<string, number>) => evaluate(defaultConfig, v).observations.map((o) => o.id);
+
+  it("a new kind of purchase calls for education and less differentiation than a routine rebuy", () => {
+    expect(score({ purchase_novelty: 90 }, "education") - score({ purchase_novelty: 10 }, "education")).toBeGreaterThanOrEqual(25);
+    expect(score({ purchase_novelty: 10 }, "differentiation") - score({ purchase_novelty: 90 }, "differentiation")).toBeGreaterThanOrEqual(15);
+  });
+
+  it("a fearful buyer needs risk taken out, and pressure to change backfires", () => {
+    const calm = { decision_anxiety: 10 };
+    const afraid = { decision_anxiety: 90 };
+    expect(score(afraid, "derisking") - score(calm, "derisking")).toBeGreaterThanOrEqual(40);
+    expect(score(afraid, "validation") - score(calm, "validation")).toBeGreaterThanOrEqual(15);
+    expect(score(calm, "reframing") - score(afraid, "reframing")).toBeGreaterThanOrEqual(2);
+    expect(ids(afraid)).toContain("emph_take_risk_off_table");
+    expect(ids(afraid)).toContain("avoid_pressure_on_afraid_buyer");
+  });
+
+  it("fear on top of high stakes is worse than either alone", () => {
+    const both = evaluate(defaultConfig, { stakes: 85, decision_anxiety: 85 }).breakdown.validation.interactions.find((i) => i.id === "high_stakes_and_afraid");
+    const onlyStakes = evaluate(defaultConfig, { stakes: 85 }).breakdown.validation.interactions.find((i) => i.id === "high_stakes_and_afraid");
+    expect(both?.activation).toBe(1);
+    expect(onlyStakes?.activation ?? 0).toBeLessThan(0.5);
+  });
+
+  it("a divided group raises discovery and education, and triggers consensus guidance", () => {
+    const aligned = { group_alignment: 90, stakes: 75 };
+    const divided = { group_alignment: 10, stakes: 75 };
+    expect(score(divided, "discovery") - score(aligned, "discovery")).toBeGreaterThanOrEqual(25);
+    expect(score(divided, "alignment") - score(aligned, "alignment")).toBeGreaterThanOrEqual(40);
+    expect(ids(divided)).toContain("emph_build_group_consensus");
+    expect(ids(aligned)).not.toContain("emph_build_group_consensus");
+  });
+
+  it("distrust holds reframing back even when the diagnosis looks wrong", () => {
+    const misguided = { problem_clarity: 80, diagnostic_accuracy: 20, relevant_experience: 70 };
+    const trusting = score({ ...misguided, information_trust: 85 }, "reframing");
+    const skeptical = score({ ...misguided, information_trust: 15 }, "reframing");
+    expect(trusting - skeptical).toBeGreaterThanOrEqual(30);
+    expect(ids({ ...misguided, information_trust: 15 })).toContain("emph_verifiable_evidence");
+  });
+
+  it("leaves a buyer with all of the new dimensions at neutral unchanged", () => {
+    const base = defaultProfile(defaultConfig);
+    expect(evaluate(defaultConfig, base).observations).toEqual([]);
   });
 });

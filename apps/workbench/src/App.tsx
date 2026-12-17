@@ -34,9 +34,9 @@ const TABS = [
 type TabId = (typeof TABS)[number][0];
 
 export function App() {
-  const [draft, setDraft] = usePersistentState<ModelConfig>("asw.workbench.config.v3", defaultConfig);
-  const [reference, setReference] = usePersistentState<ModelConfig>("asw.workbench.reference.v3", defaultConfig);
-  const [scenarios, setScenarios] = usePersistentState<Scenario[]>("asw.workbench.scenarios.v3", defaultScenarios);
+  const [draft, setDraft] = usePersistentState<ModelConfig>("asw.workbench.config.v4", defaultConfig);
+  const [reference, setReference] = usePersistentState<ModelConfig>("asw.workbench.reference.v4", defaultConfig);
+  const [scenarios, setScenarios] = usePersistentState<Scenario[]>("asw.workbench.scenarios.v4", defaultScenarios);
   const [tab, setTab] = useState<TabId>("model");
   const [selected, setSelected] = useState<string[]>([]);
 
