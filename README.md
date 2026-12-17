@@ -9,7 +9,7 @@ experience solving a problem, in a completely different context. Those differenc
 Selling analytics to a team of experienced data scientists means competing with what they could build; selling it to a
 company that merely aspires to be data-informed means partly educating and diagnosing.
 
-This tool lets you set ten buyer dimensions and see the blend of five selling motions that configuration calls for,
+This tool lets you set eleven buyer dimensions and see the blend of five selling motions that configuration calls for,
 plus rule-based observations on what to emphasize, what to avoid, what to test and what to watch out for.
 
 > The weights and rules are **provisional hypotheses, not empirically validated findings**. The point is to make the
@@ -33,7 +33,7 @@ Requires Node 20+.
 
 ## The model in one minute
 
-Ten dimensions in four categories (Objective, Problem, Solution, Execution), each 0–100. Some describe what the buyer
+Eleven dimensions in four categories (Objective, Problem, Solution, Execution), each 0–100. Some describe what the buyer
 *believes* and others what is *actually the case*; the gap between them drives much of the guidance. Five motions (Education,
 Discovery & diagnosis, Reframing, Solution validation, Differentiation), each scored independently from 0–100:
 
@@ -55,7 +55,7 @@ The whole theory lives in editable JSON; the interfaces generate themselves from
 config/
   dimensions.json       categories + buyer dimensions (labels, descriptions, endpoints)
   motions.json          selling motions and their baselines
-  influences.json       dimension → motion weights, with optional nonlinear curves
+  influences.json       dimension → motion weights, with optional nonlinear curves and conditions
   interactions.json     combinations of dimensions that add or remove emphasis
   interpretations.json  rules that produce "emphasize / avoid / assumption / watch-out" text
 scenarios/scenarios.json   named buyer profiles (examples and plausibility fixtures)

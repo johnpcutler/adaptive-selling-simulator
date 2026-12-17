@@ -68,18 +68,6 @@ export function validateConfig(input: unknown): string[] {
   for (const d of dupes(config.motions.map((x) => x?.id))) errors.push(`Duplicate motion id "${d}".`);
   if (config.motions.length < 3) errors.push("At least 3 motions are required to draw a radar chart.");
 
-  const pairs = new Set<string>();
-  config.influences.forEach((inf, i) => {
-    const where = `influences[${i}]`;
-    if (!dimIds.has(inf.dimension)) errors.push(`${where} references unknown dimension "${inf.dimension}".`);
-    if (!motionIds.has(inf.motion)) errors.push(`${where} references unknown motion "${inf.motion}".`);
-    if (!isNum(inf.weight)) errors.push(`${where} weight must be a number.`);
-    if (inf.curve && !curveRegistry[inf.curve.type]) errors.push(`${where} uses unknown curve "${inf.curve.type}".`);
-    const key = `${inf.dimension}→${inf.motion}`;
-    if (pairs.has(key)) errors.push(`Duplicate influence for ${key}.`);
-    pairs.add(key);
-  });
-
   const checkConditions = (where: string, conds: Condition[], allowMotion: boolean) => {
     if (!Array.isArray(conds)) {
       errors.push(`${where} "when" must be an array.`);
@@ -99,6 +87,19 @@ export function validateConfig(input: unknown): string[] {
       if (cond.ramp !== undefined && (!isNum(cond.ramp) || cond.ramp <= 0)) errors.push(`${w} ramp must be > 0.`);
     });
   };
+
+  const pairs = new Set<string>();
+  config.influences.forEach((inf, i) => {
+    const where = `influences[${i}]`;
+    if (!dimIds.has(inf.dimension)) errors.push(`${where} references unknown dimension "${inf.dimension}".`);
+    if (!motionIds.has(inf.motion)) errors.push(`${where} references unknown motion "${inf.motion}".`);
+    if (!isNum(inf.weight)) errors.push(`${where} weight must be a number.`);
+    if (inf.curve && !curveRegistry[inf.curve.type]) errors.push(`${where} uses unknown curve "${inf.curve.type}".`);
+    if (inf.when !== undefined) checkConditions(where, inf.when, false);
+    const key = `${inf.dimension}→${inf.motion}`;
+    if (pairs.has(key)) errors.push(`Duplicate influence for ${key}.`);
+    pairs.add(key);
+  });
 
   config.interactions.forEach((ix, i) => {
     const where = `interactions[${i}] ("${ix.id}")`;

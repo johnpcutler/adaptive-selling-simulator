@@ -42,7 +42,14 @@
       "dimension": "diagnostic_accuracy",
       "motion": "reframing",
       "weight": -35,
-      "note": "An accurate diagnosis reduces the need for reframing."
+      "note": "An accurate diagnosis reduces the need for reframing. Only applies when the buyer has a diagnosis at all (problem clarity); with no story there is nothing to be accurate about.",
+      "when": [
+        {
+          "dimension": "problem_clarity",
+          "op": "gte",
+          "value": 50
+        }
+      ]
     },
     {
       "dimension": "diagnostic_accuracy",
@@ -114,6 +121,19 @@
       "motion": "differentiation",
       "weight": 20,
       "note": "Belief only: if they think they can build it, build-versus-buy is a live question whether or not they can. Weighted comparably to actual capability."
+    },
+    {
+      "dimension": "objective_soundness",
+      "motion": "reframing",
+      "weight": -15,
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 50
+        }
+      ],
+      "note": "A sound objective reduces the need for reframing. Only applies when the buyer has stated an objective."
     }
   ]
 }

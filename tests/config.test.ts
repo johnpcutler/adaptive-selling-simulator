@@ -22,8 +22,8 @@ describe("configuration validation", () => {
   });
 
   it("matches the expected shape of the default model", () => {
-    // v0.1 shipped eight dimensions; belief-versus-reality added solution_conviction and build_confidence.
-    expect(defaultConfig.dimensions).toHaveLength(10);
+    // v0.1 shipped eight dimensions; v0.2 added solution_conviction, build_confidence and objective_soundness.
+    expect(defaultConfig.dimensions).toHaveLength(11);
     expect(defaultConfig.categories).toHaveLength(4);
     expect(defaultConfig.motions).toHaveLength(5);
   });
@@ -57,6 +57,15 @@ describe("configuration validation", () => {
     expect(validateConfig(small).join("\n")).toMatch(/At least 3 motions/);
   });
 
+  it("validates conditions on influences", () => {
+    const c = clone();
+    c.influences[0].when = [{ dimension: "ghost", op: "gte", value: 50 }];
+    expect(validateConfig(c).join("\n")).toMatch(/influences\[0\].*unknown dimension "ghost"/);
+    const d = clone();
+    d.influences[0].when = [{ motion: "education", op: "gte", value: 50 }];
+    expect(validateConfig(d).join("\n")).toMatch(/may not reference a motion/);
+  });
+
   it("rejects motion conditions inside interactions", () => {
     const c = clone();
     c.interactions[0].when = [{ motion: "education", op: "gte", value: 50 }];
@@ -80,7 +89,7 @@ describe("configuration validation", () => {
       }
       for (const m of s.expectedEmphasis) expect(motions.has(m), `${s.id}: unknown motion ${m}`).toBe(true);
     }
-    expect(scenarios.length).toBeGreaterThanOrEqual(10);
+    expect(scenarios.length).toBeGreaterThanOrEqual(11);
   });
 });
 

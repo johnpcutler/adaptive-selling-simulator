@@ -167,6 +167,67 @@ describe("interaction effects", () => {
   });
 });
 
+describe("conditional influences", () => {
+  const cond = () => {
+    const cfg = tiny();
+    cfg.influences[0] = { dimension: "a", motion: "m1", weight: 20, when: [{ dimension: "b", op: "gte", value: 50 }] };
+    return cfg;
+  };
+
+  it("applies fully when the conditions hold and not at all when they don't", () => {
+    expect(evaluate(cond(), { a: 100, b: 80 }).scores.m1).toBe(70);
+    expect(evaluate(cond(), { a: 100, b: 10 }).scores.m1).toBe(50);
+  });
+
+  it("applies in proportion in between, and records the activation in the breakdown", () => {
+    const r = evaluate(cond(), { a: 100, b: 42.5 });
+    expect(r.breakdown.m1.direct[0].activation).toBeCloseTo(0.5);
+    expect(r.scores.m1).toBeCloseTo(60);
+  });
+
+  it("leaves unconditional influences at activation 1", () => {
+    expect(evaluate(tiny(), { a: 100 }).breakdown.m1.direct[0].activation).toBe(1);
+  });
+
+  it("makes diagnostic accuracy irrelevant to reframing when the buyer has no diagnosis", () => {
+    const reframing = (v: Record<string, number>) => evaluate(defaultConfig, v).scores.reframing;
+    // No diagnosis (low problem clarity): accuracy cannot change anything.
+    expect(reframing({ problem_clarity: 10, diagnostic_accuracy: 0 })).toBeCloseTo(
+      reframing({ problem_clarity: 10, diagnostic_accuracy: 100 }),
+    );
+    // With a diagnosis it matters a great deal.
+    expect(reframing({ problem_clarity: 60, diagnostic_accuracy: 0 }) - reframing({ problem_clarity: 60, diagnostic_accuracy: 100 })).toBeGreaterThan(50);
+  });
+
+  it("keeps a neutral buyer at baseline", () => {
+    const { scores } = evaluate(defaultConfig);
+    for (const m of defaultConfig.motions) expect(scores[m.id]).toBeCloseTo(m.baseline, 6);
+  });
+});
+
+describe("belief versus reality: the objective stage", () => {
+  const score = (v: Record<string, number>, motion: string) => evaluate(defaultConfig, v).scores[motion];
+
+  it("responds to a clear objective that may be the wrong one, not to clarity alone", () => {
+    const clearWrong = score({ objective_clarity: 90, objective_soundness: 15 }, "reframing");
+    const clearRight = score({ objective_clarity: 90, objective_soundness: 85 }, "reframing");
+    const vagueWrong = score({ objective_clarity: 15, objective_soundness: 15 }, "reframing");
+    expect(clearWrong - clearRight).toBeGreaterThanOrEqual(30);
+    expect(clearWrong - vagueWrong).toBeGreaterThanOrEqual(30);
+  });
+
+  it("calls for more discovery, not less, when a clear objective is probably misplaced", () => {
+    const discovery = (v: Record<string, number>) => score(v, "discovery");
+    expect(discovery({ objective_clarity: 90, objective_soundness: 15 })).toBeGreaterThan(discovery({}));
+    expect(discovery({ objective_clarity: 90, objective_soundness: 85 })).toBeLessThan(discovery({}));
+  });
+
+  it("fires the matching observations", () => {
+    const ids = evaluate(defaultConfig, { objective_clarity: 90, objective_soundness: 15 }).observations.map((o) => o.id);
+    expect(ids).toContain("emph_test_objective");
+  });
+});
+
 describe("belief versus reality", () => {
   const score = (v: Record<string, number>, motion: string) => evaluate(defaultConfig, v).scores[motion];
 

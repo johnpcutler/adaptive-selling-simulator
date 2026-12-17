@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { setInfluence, type Curve, type ModelConfig } from "@adaptive-selling/model-engine";
 import { NumInput } from "../fields";
+import { ConditionsEditor } from "./Conditions";
 
 interface Props {
   config: ModelConfig;
@@ -9,6 +11,7 @@ interface Props {
 const CURVE_TYPES = ["linear", "power", "threshold"];
 
 export function InfluencesTab({ config, onChange }: Props) {
+  const [editing, setEditing] = useState<{ d: string; m: string } | null>(null);
   const find = (d: string, m: string) => config.influences.find((i) => i.dimension === d && i.motion === m);
 
   const setCurveType = (d: string, m: string, type: string) => {
@@ -68,6 +71,13 @@ export function InfluencesTab({ config, onChange }: Props) {
                       />
                       {inf && (
                         <div className="curve">
+                          <button
+                            className={inf.when?.length ? "btn btn-sm cond-btn cond-on" : "btn btn-sm cond-btn"}
+                            title="Only apply this influence when other dimensions meet conditions"
+                            onClick={() => setEditing(editing?.d === d.id && editing.m === m.id ? null : { d: d.id, m: m.id })}
+                          >
+                            {inf.when?.length ? `if·${inf.when.length}` : "+if"}
+                          </button>
                           <select value={type} onChange={(e) => setCurveType(d.id, m.id, e.target.value)} aria-label="Curve">
                             {[...new Set([...CURVE_TYPES, type])].map((t) => (
                               <option key={t}>{t}</option>
@@ -113,6 +123,23 @@ export function InfluencesTab({ config, onChange }: Props) {
           </tbody>
         </table>
       </div>
+      {editing && find(editing.d, editing.m) && (
+        <div className="row-card" style={{ marginTop: 14 }}>
+          <strong>
+            {config.dimensions.find((x) => x.id === editing.d)?.label} → {config.motions.find((x) => x.id === editing.m)?.label}
+          </strong>
+          <p className="muted small" style={{ margin: "4px 0 0" }}>
+            This influence applies in proportion to how fully the conditions below hold (fuzzy AND). With no conditions it always applies.
+            Example: diagnostic accuracy only affects reframing when the buyer has a diagnosis at all (problem clarity ≥ 50).
+          </p>
+          <ConditionsEditor
+            config={config}
+            conditions={find(editing.d, editing.m)?.when ?? []}
+            allowMotion={false}
+            onChange={(when) => onChange(setInfluence(config, editing.d, editing.m, { when }))}
+          />
+        </div>
+      )}
     </section>
   );
 }

@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Adaptive Selling — default model",
-    "version": "0.2.0-dev",
-    "description": "Provisional hypotheses about how buyer characteristics shape the appropriate selling motion. Not empirically validated."
+    "version": "0.2.0",
+    "description": "Provisional hypotheses about how buyer characteristics shape the appropriate selling motion. Several dimensions describe what the buyer believes and others what is actually the case; the gap between them drives much of the guidance. Not empirically validated."
   },
   "categories": [
     {
@@ -34,6 +34,14 @@
       "description": "How well the buyer can articulate the outcome they want. Clarity is not the same as the objective being the right one.",
       "low": "Vague aspiration",
       "high": "Clearly articulated desired outcome"
+    },
+    {
+      "id": "objective_soundness",
+      "label": "Objective soundness",
+      "category": "objective",
+      "description": "How well the stated objective serves what the buyer actually needs: is it the right goal? This is the reality counterpart to objective clarity, as diagnostic accuracy is to problem clarity.",
+      "low": "Chasing a proxy or the wrong outcome",
+      "high": "Objective squarely matches what they need"
     },
     {
       "id": "relevant_experience",

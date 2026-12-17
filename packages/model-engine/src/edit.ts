@@ -16,7 +16,10 @@ export function renameDimension(config: ModelConfig, from: string, to: string): 
   return {
     ...config,
     dimensions: config.dimensions.map((d) => (d.id === from ? { ...d, id: to } : d)),
-    influences: config.influences.map((i) => (i.dimension === from ? { ...i, dimension: to } : i)),
+    influences: config.influences.map((i) => {
+      const renamed = i.dimension === from ? { ...i, dimension: to } : i;
+      return renamed.when ? { ...renamed, when: mapConditions(renamed.when, "dimension", from, to) } : renamed;
+    }),
     interactions: config.interactions.map((x) => ({ ...x, when: mapConditions(x.when, "dimension", from, to) })),
     interpretations: {
       ...config.interpretations,
@@ -50,7 +53,14 @@ export function removeDimension(config: ModelConfig, id: string): ModelConfig {
   return {
     ...config,
     dimensions: config.dimensions.filter((d) => d.id !== id),
-    influences: config.influences.filter((i) => i.dimension !== id),
+    // An influence conditional only on the removed dimension would silently become unconditional, so drop it instead.
+    influences: config.influences
+      .filter((i) => i.dimension !== id)
+      .flatMap((i) => {
+        if (!i.when) return [i];
+        const when = dropConditions(i.when, "dimension", id);
+        return when.length > 0 ? [{ ...i, when }] : [];
+      }),
     interactions: config.interactions
       .map((x) => ({ ...x, when: dropConditions(x.when, "dimension", id) }))
       .filter((x) => x.when.length > 0),
@@ -103,15 +113,17 @@ export function setInfluence(
   config: ModelConfig,
   dimension: string,
   motion: string,
-  patch: { weight?: number; curve?: Curve | null },
+  patch: { weight?: number; curve?: Curve | null; when?: Condition[] | null },
 ): ModelConfig {
   const existing = config.influences.find((i) => i.dimension === dimension && i.motion === motion);
   const next: Influence = { dimension, motion, weight: 0, ...existing };
   if (patch.weight !== undefined) next.weight = patch.weight;
   if (patch.curve === null || patch.curve?.type === "linear") delete next.curve;
   else if (patch.curve) next.curve = patch.curve;
+  if (patch.when === null || (patch.when && patch.when.length === 0)) delete next.when;
+  else if (patch.when) next.when = patch.when;
   const rest = config.influences.filter((i) => i !== existing);
-  if (next.weight === 0 && !next.curve && !next.note) return { ...config, influences: rest };
+  if (next.weight === 0 && !next.curve && !next.note && !next.when) return { ...config, influences: rest };
   const influences = existing ? config.influences.map((i) => (i === existing ? next : i)) : [...rest, next];
   return { ...config, influences };
 }

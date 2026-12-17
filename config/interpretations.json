@@ -556,6 +556,60 @@
           "value": 60
         }
       ]
+    },
+    {
+      "id": "emph_test_objective",
+      "kind": "emphasize",
+      "priority": 2.5,
+      "message": "The goal is stated clearly, but it may be a proxy for what they actually need. Ask what achieving it would change for them before you work against it.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "avoid_solutioning_to_stated_goal",
+      "kind": "avoid",
+      "priority": 2,
+      "message": "Do not start solutioning against the stated goal until you understand why it matters. A well-articulated goal is easy to mistake for a well-chosen one.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "id": "assume_objective_origin",
+      "kind": "assumption",
+      "priority": 2.5,
+      "message": "Find out where the objective came from: a board target, a competitor, a past initiative. Is it their goal, or one they inherited?",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 45
+        }
+      ]
     }
   ]
 }

@@ -53,6 +53,12 @@ export interface Influence {
   motion: string;
   weight: number;
   curve?: Curve;
+  /**
+   * Optional conditions on buyer dimensions. The influence applies in proportion
+   * to their fuzzy activation (1 = fully, 0 = not at all), e.g. "diagnostic
+   * accuracy only matters when the buyer has a diagnosis at all".
+   */
+  when?: Condition[];
   note?: string;
 }
 
@@ -133,6 +139,8 @@ export interface DirectContribution {
   value: number;
   signal: number;
   weight: number;
+  /** 1 for unconditional influences; otherwise the fuzzy activation of `when`. */
+  activation: number;
   contribution: number;
 }
 

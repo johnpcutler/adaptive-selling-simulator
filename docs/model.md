@@ -11,10 +11,11 @@ Everything below is defined in JSON under [`/config`](../config) and evaluated b
 
 | Category | Dimension | Low | High |
 |---|---|---|---|
-| Objective | Objective clarity | Vague aspiration | Clearly articulated desired outcome |
+| Objective | Objective clarity *(belief)* | Vague aspiration | Clearly articulated desired outcome |
+| Objective | **Objective soundness** *(reality)* | Chasing a proxy or the wrong outcome | Objective squarely matches what they need |
 | Objective | Relevant experience | Little experience pursuing this objective | Extensive firsthand experience in comparable contexts |
-| Problem | Problem clarity | Unable to articulate obstacles | Clearly articulated understanding of obstacles |
-| Problem | Diagnostic accuracy | Misguided or inaccurate diagnosis | Accurate understanding of what's in the way |
+| Problem | Problem clarity *(belief)* | Unable to articulate obstacles | Clearly articulated understanding of obstacles |
+| Problem | Diagnostic accuracy *(reality)* | Misguided or inaccurate diagnosis | Accurate understanding of what's in the way |
 | Solution | Solution awareness | Unaware of available approaches | Extensive knowledge of the solution space |
 | Solution | Solution evaluation capability | Unable to assess alternatives | Highly capable of evaluating suitability and trade-offs |
 | Solution | **Conviction about the solution** *(belief)* | Open-minded, no solution in mind | Certain which solution they need |
@@ -37,6 +38,7 @@ assesses it). The model gets interesting where the two diverge.
 
 | Stage | What the buyer believes | What's actually the case |
 |---|---|---|
+| Objective | Objective clarity | Objective soundness |
 | Problem | Problem clarity (how firmly they hold a diagnosis) | Diagnostic accuracy |
 | Solution | Conviction about the solution | Solution awareness, solution evaluation capability |
 | Execution | Confidence in building it themselves | Independent execution capability, implementation experience |
@@ -44,8 +46,9 @@ assesses it). The model gets interesting where the two diverge.
 The gap, not the level of either side, drives the guidance. This is expressed with ordinary interactions ("high belief
 and low reality"), so no special mechanism is needed:
 
-- **Belief outruns reality** (overconfidence): reframing, validation and an honest conversation about cost. *Certain of a
-  solution they can't evaluate* and *confident they can build it, but capability is middling* are both interactions.
+- **Belief outruns reality** (overconfidence): reframing, validation and an honest conversation about cost. *Clear
+  objective that may be the wrong one*, *certain of a solution they can't evaluate* and *confident they can build it, but
+  capability is middling* are all interactions, one per stage.
 - **Reality outruns belief** (underconfidence): the buyer is unlikely to act on a capability they don't believe they have.
   For example, a capable team that doubts it could build the product is unlikely to treat building as a real option, so the
   build-versus-buy interaction requires build confidence too, and a watch-out warns against overstating the difficulty.
@@ -54,6 +57,9 @@ and low reality"), so no special mechanism is needed:
 
 Direct influences of the two belief dimensions are deliberately small or limited to one motion. They say what the belief
 means taken at face value; interactions correct for it where reality disagrees.
+
+Where a belief is **conditional on there being one**, the model uses a conditional influence (next section): diagnostic
+accuracy only affects reframing if the buyer has a diagnosis, and objective soundness only if they have stated an objective.
 
 A caution: "what's actually the case" is the *seller's assessment*, a hypothesis to test in discovery, not a fact. The tool
 should not be used to justify "the buyer is simply wrong".
@@ -92,6 +98,12 @@ rises 25.
 
 New curve types can be registered in code with `registerCurve` and then used from configuration.
 
+**Conditional influences.** An influence can carry a `when` list of conditions on other dimensions, in the same fuzzy form
+as interactions. It then applies in proportion to how fully they hold (fuzzy AND). Example: *diagnostic accuracy → reframing*
+has `when: problem_clarity ≥ 50`. A buyer with no diagnosis has nothing to be accurate about, so their accuracy slider should
+not move the result. Without this, a vague buyer with low "accuracy" would wrongly be told to expect lots of reframing.
+Unconditional influences are unaffected, and each breakdown row records its activation.
+
 **Interaction effects** (`interactions.json`). A weighted average cannot say "high problem clarity *combined with* low
 diagnostic accuracy needs reframing". An interaction has a list of conditions (`gte` / `lte` on a dimension) and a list of
 effects. Conditions are *fuzzy*: each is fully satisfied at its threshold and fades linearly to 0 over `ramp` points
@@ -122,6 +134,6 @@ makes sense. Passing scenarios is necessary, not sufficient.
 
 - Weights, thresholds and rules are informed guesses.
 - A single buyer; no stakeholders, organizations or time.
-- Belief/reality pairs exist for the problem, solution and execution stages, but not yet for the objective stage ("is it the right objective?"). Experience is not yet split into general vs. context-specific.
+- "What's actually the case" is always the seller's assessment. Objective soundness in particular is hard to judge before discovery. Experience is not yet split into general vs. context-specific.
 - Conviction and build confidence describe how strongly a belief is held, not how open the buyer is to being challenged. A strongly held wrong belief probably calls for a different posture, not just more reframing.
 - Scores saturate at 0 and 100, so very strong buyers lose some resolution at the extremes.

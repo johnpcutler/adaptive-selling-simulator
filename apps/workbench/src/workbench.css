@@ -55,3 +55,5 @@ table.plain { border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; w
 table.plain th, table.plain td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: right; }
 table.plain th:first-child, table.plain td:first-child { text-align: left; }
 .delta-pos { color: var(--pos); font-weight: 600; } .delta-neg { color: var(--neg); font-weight: 600; }
+.cond-btn { padding: 1px 6px; font-size: 0.72rem; color: var(--muted); }
+.cond-on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }

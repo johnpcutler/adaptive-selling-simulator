@@ -251,6 +251,33 @@
           "points": 10
         }
       ]
+    },
+    {
+      "id": "clear_but_misplaced_objective",
+      "label": "Clear objective, but possibly the wrong one",
+      "description": "Belief outruns reality on the objective side: a crisply stated goal that may be a proxy for what the buyer actually needs. The discovery effect is sized to more than cancel the discovery reduction that objective clarity normally earns (up to 25 points), because that reduction assumes the goal is the right one.",
+      "when": [
+        {
+          "dimension": "objective_clarity",
+          "op": "gte",
+          "value": 65
+        },
+        {
+          "dimension": "objective_soundness",
+          "op": "lte",
+          "value": 35
+        }
+      ],
+      "effects": [
+        {
+          "motion": "reframing",
+          "points": 25
+        },
+        {
+          "motion": "discovery",
+          "points": 30
+        }
+      ]
     }
   ]
 }

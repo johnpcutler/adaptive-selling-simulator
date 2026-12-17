@@ -82,13 +82,15 @@ export function evaluate(config: ModelConfig, values: BuyerProfile = {}): Evalua
     const value = profile[inf.dimension];
     if (!b || value === undefined) continue;
     const signal = applyCurve(value, inf.curve);
-    const contribution = inf.weight * signal;
+    const activation = inf.when && inf.when.length > 0 ? allActivation(inf.when, profile) : 1;
+    const contribution = inf.weight * signal * activation;
     const entry: DirectContribution = {
       dimension: inf.dimension,
       label: labels.get(inf.dimension) ?? inf.dimension,
       value,
       signal,
       weight: inf.weight,
+      activation,
       contribution,
     };
     b.direct.push(entry);

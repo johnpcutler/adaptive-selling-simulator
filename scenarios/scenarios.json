@@ -14,7 +14,8 @@
         "execution_capability": 15,
         "implementation_experience": 10,
         "solution_conviction": 20,
-        "build_confidence": 15
+        "build_confidence": 15,
+        "objective_soundness": 50
       },
       "expectedEmphasis": [
         "education",
@@ -35,7 +36,8 @@
         "execution_capability": 60,
         "implementation_experience": 75,
         "solution_conviction": 70,
-        "build_confidence": 55
+        "build_confidence": 55,
+        "objective_soundness": 80
       },
       "expectedEmphasis": [
         "validation",
@@ -56,7 +58,8 @@
         "execution_capability": 50,
         "implementation_experience": 50,
         "solution_conviction": 75,
-        "build_confidence": 50
+        "build_confidence": 50,
+        "objective_soundness": 45
       },
       "expectedEmphasis": [
         "reframing",
@@ -77,7 +80,8 @@
         "execution_capability": 30,
         "implementation_experience": 30,
         "solution_conviction": 30,
-        "build_confidence": 30
+        "build_confidence": 30,
+        "objective_soundness": 60
       },
       "expectedEmphasis": [
         "discovery"
@@ -97,7 +101,8 @@
         "execution_capability": 45,
         "implementation_experience": 25,
         "solution_conviction": 55,
-        "build_confidence": 40
+        "build_confidence": 40,
+        "objective_soundness": 55
       },
       "expectedEmphasis": [
         "discovery",
@@ -118,7 +123,8 @@
         "execution_capability": 90,
         "implementation_experience": 85,
         "solution_conviction": 70,
-        "build_confidence": 90
+        "build_confidence": 90,
+        "objective_soundness": 75
       },
       "expectedEmphasis": [
         "differentiation"
@@ -138,7 +144,8 @@
         "execution_capability": 35,
         "implementation_experience": 40,
         "solution_conviction": 40,
-        "build_confidence": 35
+        "build_confidence": 35,
+        "objective_soundness": 55
       },
       "expectedEmphasis": [
         "validation",
@@ -159,7 +166,8 @@
         "solution_conviction": 90,
         "execution_capability": 40,
         "implementation_experience": 40,
-        "build_confidence": 40
+        "build_confidence": 40,
+        "objective_soundness": 50
       },
       "expectedEmphasis": [
         "reframing",
@@ -180,7 +188,8 @@
         "solution_conviction": 50,
         "execution_capability": 40,
         "implementation_experience": 35,
-        "build_confidence": 90
+        "build_confidence": 90,
+        "objective_soundness": 50
       },
       "expectedEmphasis": [
         "differentiation",
@@ -201,10 +210,33 @@
         "solution_conviction": 50,
         "execution_capability": 80,
         "implementation_experience": 70,
-        "build_confidence": 20
+        "build_confidence": 20,
+        "objective_soundness": 70
       },
       "expectedEmphasis": [
         "validation"
+      ]
+    },
+    {
+      "id": "clear_on_wrong_goal",
+      "name": "Clear on the wrong goal",
+      "description": "Can state exactly what they want, but the goal is a proxy for what they need.",
+      "values": {
+        "objective_clarity": 85,
+        "objective_soundness": 20,
+        "relevant_experience": 45,
+        "problem_clarity": 55,
+        "diagnostic_accuracy": 55,
+        "solution_awareness": 45,
+        "solution_evaluation": 45,
+        "solution_conviction": 50,
+        "execution_capability": 45,
+        "implementation_experience": 45,
+        "build_confidence": 50
+      },
+      "expectedEmphasis": [
+        "reframing",
+        "discovery"
       ]
     }
   ]

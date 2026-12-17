@@ -20,7 +20,7 @@ export function Breakdown({ config, result, motionId }: Props) {
         const rows = [
           ...b.direct.map((d) => ({
             key: `d-${d.dimension}`,
-            label: `${d.label} (${Math.round(d.value)})`,
+            label: `${d.label} (${Math.round(d.value)})${d.activation < 1 ? ` · ${Math.round(d.activation * 100)}% applies` : ""}`,
             value: d.contribution,
           })),
           ...b.interactions.map((i) => ({

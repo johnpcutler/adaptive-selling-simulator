@@ -39,6 +39,29 @@ describe("workbench editing helpers keep the model consistent", () => {
     expect(Object.keys(evaluate(b, {}).scores)).not.toContain("education");
   });
 
+  it("keeps conditions on influences consistent through renames and removals", () => {
+    const withCond = (c: typeof defaultConfig) => c.influences.find((i) => i.dimension === "diagnostic_accuracy" && i.motion === "reframing")!;
+    expect(withCond(defaultConfig).when?.[0].dimension).toBe("problem_clarity");
+
+    const renamed = renameDimension(defaultConfig, "problem_clarity", "problem_articulation");
+    expect(validateConfig(renamed)).toEqual([]);
+    expect(withCond(renamed).when?.[0].dimension).toBe("problem_articulation");
+
+    // Removing the dimension an influence is conditional on removes the influence rather than silently making it unconditional.
+    const removed = removeDimension(defaultConfig, "problem_clarity");
+    expect(validateConfig(removed)).toEqual([]);
+    expect(removed.influences.some((i) => i.dimension === "diagnostic_accuracy" && i.motion === "reframing")).toBe(false);
+  });
+
+  it("sets and clears conditions through setInfluence", () => {
+    let c = setInfluence(defaultConfig, "objective_clarity", "reframing", { weight: 5, when: [{ dimension: "problem_clarity", op: "gte", value: 60 }] });
+    const inf = () => c.influences.find((i) => i.dimension === "objective_clarity" && i.motion === "reframing")!;
+    expect(inf().when).toHaveLength(1);
+    expect(validateConfig(c)).toEqual([]);
+    c = setInfluence(c, "objective_clarity", "reframing", { when: [] });
+    expect(inf().when).toBeUndefined();
+  });
+
   it("sets, updates and clears influences", () => {
     let c = setInfluence(defaultConfig, "objective_clarity", "reframing", { weight: 12 });
     expect(c.influences.find((i) => i.dimension === "objective_clarity" && i.motion === "reframing")?.weight).toBe(12);
